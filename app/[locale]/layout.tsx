@@ -1,4 +1,4 @@
-import { ReactNode, Suspense } from 'react'
+import { ReactNode } from 'react'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 
@@ -18,23 +18,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
-async function LayoutContent({
-  children,
-  locale,
-}: {
-  children: ReactNode
-  locale: string
-}) {
-  return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  )
-}
-
 export default async function LocaleLayout({
   children,
   params,
@@ -45,10 +28,11 @@ export default async function LocaleLayout({
   const { locale } = await params
   
   return (
-    <Suspense>
-      <LayoutContent locale={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}>
         {children}
-      </LayoutContent>
-    </Suspense>
+        <Analytics />
+      </body>
+    </html>
   )
 }
