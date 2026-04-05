@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "architecture": "Architecture",
+    "infrastructure": "Infrastructure",
+    "ecosystem": "Ecosystem",
+    "security": "Security"
+  },
+  "hero": {
+    "eyebrow": "Auditable Trust Infrastructure",
+    "headline1": "Don't Trust.",
+    "headline2_verify": "Verify",
+    "headline2_prove": "Prove",
+    "headline2_attest": "Attest",
+    "headline2_audit": "Audit",
+    "subheadline": "Store Nothing. Prove Everything.\nWe architect the Programmable Trust Layer for Tier-1 institutions.",
+    "stats": [
+      { "value": "0", "label": "data on disk" },
+      { "value": "99.99%", "label": "SLA guaranteed" },
+      { "value": "∞", "label": "cryptographic auditability" }
+    ]
+  },
+  "security": {
+    "title": "Trust",
+    "titleAccent": "by Design.",
+    "description": "Four pillars of immutable infrastructure: isolated TEE enclaves, ephemeral identities, cryptographic attestation, and silicon-level traceability.",
+    "features": [
+      {
+        "title": "Confidential Space (TEE / SEV-SNP)",
+        "description": "Processing strictly confined to isolated RAM via AMD SEV-SNP enclaves. Cloud providers and hypervisors cannot access memory (Boxed Execution)."
+      },
+      {
+        "title": "Envelope Encryption & mTLS",
+        "description": "Automatic rotation via UmbrellaKMS per request. Machine identities with millisecond lifespans enforcing zero implicit trust."
+      },
+      {
+        "title": "Veritas Protocol & DEO",
+        "description": "Every operation emits Data Evidence Objects (DEOs) with SHA-256 hash-chaining. Mathematical proof of execution in a WORM ledger."
+      },
+      {
+        "title": "Zero-Trust Provenance",
+        "description": "On-hardware attestation of origin and destination. Strictly mathematical lineage replacing mere governance policies."
+      }
+    ],
+    "certifications": ["SOC 2", "ISO 27001", "Veritas Protocol", "WORM Compliant"]
+  },
+  "features": {
+    "eyebrow": "Zero-Trust Architecture",
+    "title": "Zero-Persistence",
+    "titleAccent": "mathematically proven.",
+    "description": "4-stage REX Guard pipeline: data evaporates from RAM, keys undergo crypto-shredding, and immutable attestation is committed.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Volatile Memory Processing",
+        "description": "Calculations occur exclusively in masked RAM within cryptographic enclaves. Zero bytes persist on disk, mitigating 100% of the static surface.",
+        "stats": { "value": "0", "label": "bytes retained" }
+      },
+      {
+        "number": "02",
+        "title": "Cryptographic Attestation",
+        "description": "Every computational step emits a cryptographically signed attestation. Data dissolves; compliance proof remains immutable.",
+        "stats": { "value": "100%", "label": "DEO coverage" }
+      },
+      {
+        "number": "03",
+        "title": "Fail-Closed Execution",
+        "description": "If the attestation ledger detects latency or anomalies, the execution engine blocks the transaction instantly, preserving system state.",
+        "stats": { "value": "<520ms", "label": "latency budget" }
+      },
+      {
+        "number": "04",
+        "title": "Crypto-Shredding & Garbage Collection",
+        "description": "Pipeline termination triggers protocol CG-003. KMS keys are permanently fragmented and runtime forces `del + gc.collect()` on hot paths.",
+        "stats": { "value": "∞", "label": "entropic security" }
+      }
+    ]
+  },
+  "testimonials": {
+    "items": [
+      {
+        "quote": "FoundLab's zero-persistence architecture solved our Retention Paradox. We meet CMN 5.274/2025 mandates without ever retaining sensitive data.",
+        "author": "Board Level",
+        "role": "CTO",
+        "company": "Tier-1 Banking Institution",
+        "metric": { "value": "100%", "label": "Auditable Compliance" }
+      },
+      {
+        "quote": "We replaced weeks of due-diligence data mapping with an instant cryptographic audit trail. WORM and DEOs enabled programmable trust.",
+        "author": "Engineering Lead",
+        "role": "Head of Security",
+        "company": "Investment Platform",
+        "metric": { "value": "99.8%", "label": "Audit Time Reduction" }
+      },
+      {
+        "quote": "AMD SEV-SNP isolation combined with FoundLab attestations prevented any cloud provider root/admin access to RAM data. Surgical.",
+        "author": "Cloud Engineering",
+        "role": "SRE",
+        "company": "Financial Infrastructure",
+        "metric": { "value": "0", "label": "Infra Data Leaks" }
+      },
+      {
+        "quote": "Shifting the burden from 'policy goodwill' to concrete cryptographic proofs transformed our Core Banking risk from a liability to an asset.",
+        "author": "Executive Board",
+        "role": "CISO",
+        "company": "Institutional Fintech",
+        "metric": { "value": "∞", "label": "Operational Assurance" }
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Enterprise Integration",
+    "title": "Deploy via GCP",
+    "titleAccent": "programmable infrastructure.",
+    "plans": [
+      {
+        "name": "POC: Sandbox REX",
+        "description": "TEE isolation validation and attestation generation in a controlled environment.",
+        "priceLabel": "Upon Request",
+        "features": [
+          "Access to Foundry Confidential Space",
+          "Simulated Veritas Protocol audit",
+          "Direct guidance from FoundLab engineers",
+          "Architectural latency & benchmark analysis",
+          "Validated within 30-45 operational days"
+        ],
+        "cta": "Engage Engineering"
+      },
+      {
+        "name": "FoundLab ATI: GCP Marketplace",
+        "description": "REX Guard + Veritas Ledger deployment directly onto your GCP Project.",
+        "priceLabel": "Via GCP CUDs",
+        "features": [
+          "Coupled infrastructure-as-code deploy on Google Cloud",
+          "Efficient leverage of existing CUD billing",
+          "Cryptographically certified Zero-Persistence guarantee",
+          "UmbrellaKMS and WORM storage enabled",
+          "Strict alignment: CMN 5.274, BCB 538, LGPD Art. 18",
+          "High-availability architecture 99.99% SLA"
+        ],
+        "cta": "Deploy via GCP",
+        "highlight": true
+      },
+      {
+        "name": "FoundLab: Bare-Metal",
+        "description": "Dedicated REX cluster inside your organization's on-premise datacenters.",
+        "priceLabel": "Enterprise Agreement",
+        "features": [
+          "Directly provisioned AMD SEV-SNP validated silicon",
+          "Air-gapped hardware attestation",
+          "24/7 dedicated support",
+          "Custom SLA",
+          "Mandatory local data residency",
+          "Certified TEE hardware",
+          "Complete cryptographic audit",
+          "Scalable enterprise architecture"
+        ],
+        "cta": "Schedule Architecture"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to architect trust?",
+    "description": "Talk with our experts about your compliance infrastructure.",
+    "tagline": "Don't Trust. Verify.",
+    "button": "Schedule Demo"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "architecture": "Arquitetura",
+    "infrastructure": "Infraestrutura",
+    "ecosystem": "Ecossistema",
+    "security": "Segurança"
+  },
+  "hero": {
+    "eyebrow": "Auditable Trust Infrastructure",
+    "headline1": "Don't Trust.",
+    "headline2_verify": "Verify",
+    "headline2_prove": "Prove",
+    "headline2_attest": "Attest",
+    "headline2_audit": "Audit",
+    "subheadline": "Store Nothing. Prove Everything.\nArquitetamos a Camada de Confiança Programável para instituições Tier-1.",
+    "stats": [
+      { "value": "0", "label": "dados em disco" },
+      { "value": "99.99%", "label": "SLA garantido" },
+      { "value": "∞", "label": "auditabilidade criptográfica" }
+    ]
+  },
+  "security": {
+    "title": "Trust",
+    "titleAccent": "by Design.",
+    "description": "Quatro pilares de infraestrutura imutável: enclaves TEE isolados, identidades efêmeras, atestação criptográfica e rastreabilidade no silício.",
+    "features": [
+      {
+        "title": "Confidential Space (TEE / SEV-SNP)",
+        "description": "Processamento restrito a RAM isolada via enclaves AMD SEV-SNP. Provedores de cloud e hypervisors não têm acesso à memória (Boxed Execution)."
+      },
+      {
+        "title": "Envelope Encryption & mTLS",
+        "description": "Rotação automática via UmbrellaKMS por requisição. Identidades de máquina com ciclo de vida em milissegundos e zero confiança implícita."
+      },
+      {
+        "title": "Veritas Protocol & DEO",
+        "description": "Cada operação emite Data Evidence Objects (DEOs) com hash-chaining SHA-256. Prova matemática de execução auditada em ledger WORM."
+      },
+      {
+        "title": "Zero-Trust Provenance",
+        "description": "Atestação on-hardware de origem e destino da informação. Lineage estritamente matemática em vez de meras políticas de governança."
+      }
+    ],
+    "certifications": ["SOC 2", "ISO 27001", "Veritas Protocol", "WORM Compliant"]
+  },
+  "features": {
+    "eyebrow": "Arquitetura Zero-Trust",
+    "title": "Zero-Persistência",
+    "titleAccent": "matematicamente provada.",
+    "description": "Pipeline REX Guard de 4 estágios: dados evaporam da RAM, chaves são rasgadas (crypto-shredding) e a atestação imutável é gravada.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Processamento em Memória Volátil",
+        "description": "Dados são calculados unicamente em RAM mascarada em enclaves criptográficos. Zero bytes persistem em disco mitigando 100% da superfície estática.",
+        "stats": { "value": "0", "label": "bytes retidos" }
+      },
+      {
+        "number": "02",
+        "title": "Atestação Criptográfica",
+        "description": "A cada passo computacional emite-se um atestado criptograficamente assinado. O dado se dissolve; a prova de conformidade permanece imutável.",
+        "stats": { "value": "100%", "label": "cobertura do DEO" }
+      },
+      {
+        "number": "03",
+        "title": "Execução Fail-Closed",
+        "description": "Se o ledger de atestação apresentar latência ou anomalia, o motor de execução bloqueia a transação imediatamente preservando o estado.",
+        "stats": { "value": "<520ms", "label": "budget de latência" }
+      },
+      {
+        "number": "04",
+        "title": "Crypto-Shredding e Garbage Collection",
+        "description": "Fim do pipeline engatilha o protocolo CG-003. Chaves KMS são permanentemente fragmentadas e o runtime exige `del + gc.collect()` em hot paths.",
+        "stats": { "value": "∞", "label": "segurança entrópica" }
+      }
+    ]
+  },
+  "testimonials": {
+    "items": [
+      {
+        "quote": "A arquitetura de zero-persistência validada pela FoundLab mitigou nosso Paradoxo de Retenção. Cumprimos o CMN 5.274/2025 sem tocar em dados sensíveis.",
+        "author": "Diretoria",
+        "role": "CTO",
+        "company": "Instituição Bancária Tier-1",
+        "metric": { "value": "100%", "label": "Conformidade Auditável" }
+      },
+      {
+        "quote": "Trocamos semanas de mapeamento de dados em due-diligence por uma linha de auditoria criptográfica. WORM e DEOs criaram confiança programável.",
+        "author": "Liderança Técnica",
+        "role": "Head de Segurança",
+        "company": "Plataforma de Investimentos",
+        "metric": { "value": "99.8%", "label": "Redução em auditoria" }
+      },
+      {
+        "quote": "O isolamento AMD SEV-SNP associado às atestações da FoundLab impediu o acesso root ou admin do provedor de cloud aos dados em RAM. Cirúrgico.",
+        "author": "Engenharia de Cloud",
+        "role": "SRE",
+        "company": "Infraestrutura Financeira",
+        "metric": { "value": "0", "label": "Vazamentos na infra" }
+      },
+      {
+        "quote": "Deslocar a responsabilidade da 'boa vontade de policies' para provas criptográficas reais transformou o risco do nosso Core Banking de liability para ativo.",
+        "author": "Conselho Deliberativo",
+        "role": "CISO",
+        "company": "Fintech Institucional",
+        "metric": { "value": "∞", "label": "Garantia Operacional" }
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Integração Enterprise",
+    "title": "Deploy via GCP",
+    "titleAccent": "infraestrutura programável.",
+    "plans": [
+      {
+        "name": "POC: Sandbox REX",
+        "description": "Validação de isolamento TEE e geração de atestados em ambiente controlado.",
+        "priceLabel": "Sob Consulta",
+        "features": [
+          "Acesso ao Confidential Space Foundry",
+          "Auditoria simulada do Veritas Protocol",
+          "Acompanhamento direto via engenheiros da FoundLab",
+          "Benchmark e análise de latência arquitetural",
+          "Validado em 30 a 45 dias operacionais"
+        ],
+        "cta": "Engajar Engenharia"
+      },
+      {
+        "name": "FoundLab ATI: GCP Marketplace",
+        "description": "Implementação do REX Guard + Veritas Ledger diretamente em seu GCP Project.",
+        "priceLabel": "Via GCP CUDs",
+        "features": [
+          "Deploy infra-as-code acoplado no Google Cloud",
+          "Utilização eficiente do CUD billing existente",
+          "Garantia Zero-Persistência criptograficamente certificada",
+          "Motor UmbrellaKMS e WORM habilitados",
+          "Alinhamento rigoroso: CMN 5.274, BCB 538 e LGPD Art. 18",
+          "Arquitetura de alta-disponibilidade SLA 99.99%"
+        ],
+        "cta": "Proceder via GCP",
+        "highlight": true
+      },
+      {
+        "name": "FoundLab: Bare-Metal",
+        "description": "Cluster REX dedicado nos datacenters on-premise da sua organização.",
+        "priceLabel": "Acordo Enterprise",
+        "features": [
+          "Silício validado AMD SEV-SNP provido diretamente",
+          "Hardware atestado para isolamento aéreo"
+          "Suporte 24/7 dedicado",
+          "SLA customizado",
+          "Residência de dados local obrigatória",
+          "Hardware TEE certificado",
+          "Auditoria criptográfica completa",
+          "Arquitetura enterprise escalável"
+        ],
+        "cta": "Agendar Arquitetura"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Pronto para arquitetar confiança?",
+    "description": "Conversa com nossos especialistas sobre sua infraestrutura de compliance.",
+    "tagline": "Don't Trust. Verify.",
+    "button": "Agendar Demo"
+  }
+}
