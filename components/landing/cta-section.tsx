@@ -52,15 +52,21 @@ export function CtaSection() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               {/* Left content */}
               <div className="flex-1">
-                <h2 className="text-5xl md:text-6xl lg:text-[64px] font-display tracking-tight mb-8 leading-[0.95]">
+                <h2 className={`text-5xl md:text-6xl lg:text-[64px] font-display tracking-tight mb-8 leading-[0.95] transition-all duration-1000 ${
+                  isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
+                }`}>
                   {t('title')}
                 </h2>
 
-                <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
+                <p className={`text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl transition-all duration-1000 delay-200 ${
+                  isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
+                }`}>
                   {t('description')}
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-start gap-4">
+                <div className={`flex flex-col sm:flex-row items-start gap-4 transition-all duration-1000 delay-300 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                }`}>
                   <Button
                     size="lg"
                     className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
