@@ -127,16 +127,6 @@
           "value": "100%",
           "label": "Optimization"
         }
-      },
-      {
-        "quote": "REX Gemini Guard eliminated our compliance-performance trade-off. We meet the most rigorous regulatory frameworks while maintaining client confidentiality.",
-        "author": "Director of Compliance",
-        "role": "Chief Compliance Officer",
-        "company": "Regulated Institution",
-        "metric": {
-          "value": "∞",
-          "label": "Auditability"
-        }
       }
     ]
   },

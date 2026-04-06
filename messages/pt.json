@@ -127,16 +127,6 @@
           "value": "100%",
           "label": "Otimização"
         }
-      },
-      {
-        "quote": "A arquitetura REX Gemini Guard eliminou nosso trade-off entre conformidade e performance. Atendemos os frameworks regulatórios mais rigorosos mantendo o sigilo dos clientes.",
-        "author": "Diretor de Conformidade",
-        "role": "Chief Compliance Officer",
-        "company": "Instituição Regulada",
-        "metric": {
-          "value": "∞",
-          "label": "Auditabilidade"
-        }
       }
     ]
   },

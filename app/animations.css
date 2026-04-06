@@ -149,3 +149,32 @@
   transform: translateY(-4px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
+
+@keyframes parallax {
+  0% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes breatheZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-parallax {
+  animation: parallax 20s ease-in-out infinite;
+}
+
+.animate-breathe-zoom {
+  animation: breatheZoom 8s ease-in-out infinite;
+}
