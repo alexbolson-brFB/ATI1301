@@ -1,9 +1,10 @@
 {
   "nav": {
     "architecture": "Arquitetura",
-    "infrastructure": "Infraestrutura",
     "ecosystem": "Ecossistema",
-    "security": "Segurança"
+    "infrastructure": "Infraestrutura",
+    "security": "Segurança",
+    "protocol": "Protocolo Veritas"
   },
   "hero": {
     "eyebrow": "Auditable Trust Infrastructure",
@@ -12,156 +13,178 @@
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "Store Nothing. Prove Everything.\nArquitetamos a Camada de Confiança Programável para instituições Tier-1.",
+    "subheadline": "Store Nothing. Prove Everything. Projetamos a Camada de Confiança Programável para instituições Tier-1, transformando conformidade em física computacional.",
     "stats": [
-      { "value": "0", "label": "dados em disco" },
-      { "value": "99.99%", "label": "SLA garantido" },
-      { "value": "∞", "label": "auditabilidade criptográfica" }
-    ]
-  },
-  "security": {
-    "title": "Trust",
-    "titleAccent": "by Design.",
-    "description": "Quatro pilares de infraestrutura imutável: enclaves TEE isolados, identidades efêmeras, atestação criptográfica e rastreabilidade no silício.",
-    "features": [
       {
-        "title": "Confidential Space (TEE / SEV-SNP)",
-        "description": "Processamento restrito a RAM isolada via enclaves AMD SEV-SNP. Provedores de cloud e hypervisors não têm acesso à memória (Boxed Execution)."
+        "value": "0",
+        "label": "dados em disco"
       },
       {
-        "title": "Envelope Encryption & mTLS",
-        "description": "Rotação automática via UmbrellaKMS por requisição. Identidades de máquina com ciclo de vida em milissegundos e zero confiança implícita."
+        "value": "99.99%",
+        "label": "SLA garantido"
       },
       {
-        "title": "Veritas Protocol & DEO",
-        "description": "Cada operação emite Data Evidence Objects (DEOs) com hash-chaining SHA-256. Prova matemática de execução auditada em ledger WORM."
-      },
-      {
-        "title": "Zero-Trust Provenance",
-        "description": "Atestação on-hardware de origem e destino da informação. Lineage estritamente matemática em vez de meras políticas de governança."
+        "value": "∞",
+        "label": "auditabilidade"
       }
-    ],
-    "certifications": ["SOC 2", "ISO 27001", "Veritas Protocol", "WORM Compliant"]
+    ]
   },
   "features": {
     "eyebrow": "Arquitetura Zero-Trust",
-    "title": "Zero-Persistência",
-    "titleAccent": "matematicamente provada.",
-    "description": "Pipeline REX Guard de 4 estágios: dados evaporam da RAM, chaves são rasgadas (crypto-shredding) e a atestação imutável é gravada.",
+    "title": "REX Gemini Guard:",
+    "titleAccent": "Compliance as Physics.",
+    "description": "Pipeline de 5 estágios onde cada inferência de IA torna-se uma prova criptográfica imutável, sem persistência de dados em disco.",
     "items": [
       {
         "number": "01",
-        "title": "Processamento em Memória Volátil",
-        "description": "Dados são calculados unicamente em RAM mascarada em enclaves criptográficos. Zero bytes persistem em disco mitigando 100% da superfície estática.",
-        "stats": { "value": "0", "label": "bytes retidos" }
+        "title": "Ingestão Blindada",
+        "description": "Coleta de prompts via canais criptografados com validação de integridade de ponta a ponta.",
+        "stats": {
+          "value": "mTLS",
+          "label": "Segurança"
+        }
       },
       {
         "number": "02",
-        "title": "Atestação Criptográfica",
-        "description": "A cada passo computacional emite-se um atestado criptograficamente assinado. O dado se dissolve; a prova de conformidade permanece imutável.",
-        "stats": { "value": "100%", "label": "cobertura do DEO" }
+        "title": "Avaliação de Políticas",
+        "description": "Verificação em tempo real contra frameworks regulatórios como BCB 538 e EU AI Act.",
+        "stats": {
+          "value": "100%",
+          "label": "Cobertura"
+        }
       },
       {
         "number": "03",
-        "title": "Execução Fail-Closed",
-        "description": "Se o ledger de atestação apresentar latência ou anomalia, o motor de execução bloqueia a transação imediatamente preservando o estado.",
-        "stats": { "value": "<520ms", "label": "budget de latência" }
+        "title": "Execução em Enclave",
+        "description": "Inferência estritamente em RAM dentro de enclaves efêmeros TEE (AMD SEV-SNP).",
+        "stats": {
+          "value": "0",
+          "label": "Bytes em disco"
+        }
       },
       {
         "number": "04",
-        "title": "Crypto-Shredding e Garbage Collection",
-        "description": "Fim do pipeline engatilha o protocolo CG-003. Chaves KMS são permanentemente fragmentadas e o runtime exige `del + gc.collect()` em hot paths.",
-        "stats": { "value": "∞", "label": "segurança entrópica" }
+        "title": "Selo Criptográfico",
+        "description": "Geração de hash SHA-256 e assinatura digital do par I/O vinculada ao hardware.",
+        "stats": {
+          "value": "DEO",
+          "label": "Evidência"
+        }
+      }
+    ]
+  },
+  "security": {
+    "title": "Sovereign",
+    "titleAccent": "by Design.",
+    "description": "Nossa infraestrutura opera 100% dentro do seu projeto Google Cloud, garantindo soberania total sobre seus dados sem lock-in de fornecedor.",
+    "certifications": [
+      "SOC 2 Type II",
+      "LGPD Compliant",
+      "NVIDIA NIM Certified",
+      "Google Cloud Partner"
+    ],
+    "features": [
+      {
+        "title": "Edge Security",
+        "description": "Cloud Armor & Load Balancing com terminação TLS e mitigação de ameaças na borda."
+      },
+      {
+        "title": "Zero-Trust Proxy",
+        "description": "Ambiente Cloud Run stateless que garante zero escrita em disco e isolamento total."
+      },
+      {
+        "title": "Signing Authority",
+        "description": "Cloud KMS com chaves HSM que nunca deixam o módulo físico para assinar decisões."
+      },
+      {
+        "title": "Immutable Ledger",
+        "description": "BigQuery WORM (Quantum Notary): impossível reconstruir dados originais ou adulterar registros."
       }
     ]
   },
   "testimonials": {
+    "title": "Casos de Sucesso",
+    "titleAccent": " Resultados reais.",
+    "subtitle": "Instituições que",
+    "companyLabel": "Ecossistema de Confiança",
     "items": [
       {
-        "quote": "A arquitetura de zero-persistência validada pela FoundLab mitigou nosso Paradoxo de Retenção. Cumprimos o CMN 5.274/2025 sem tocar em dados sensíveis.",
-        "author": "Diretoria",
-        "role": "CTO",
-        "company": "Instituição Bancária Tier-1",
-        "metric": { "value": "100%", "label": "Conformidade Auditável" }
+        "quote": "Reduzimos o tempo de resposta a incidentes de 21 horas para 16 minutos. O protocolo de zero-persistência nos deu a confiança para escalar IA generativa em produção.",
+        "author": "Chief Risk Officer",
+        "role": "Serviços Financeiros",
+        "company": "Instituição Financeira Global",
+        "metric": {
+          "value": "16min",
+          "label": "Resolução"
+        }
       },
       {
-        "quote": "Trocamos semanas de mapeamento de dados em due-diligence por uma linha de auditoria criptográfica. WORM e DEOs criaram confiança programável.",
-        "author": "Liderança Técnica",
-        "role": "Head de Segurança",
-        "company": "Plataforma de Investimentos",
-        "metric": { "value": "99.8%", "label": "Redução em auditoria" }
+        "quote": "O modelo de CUD drawdown transformou nossas finanças de infraestrutura. Implantamos soberania computacional sem adicionar orçamento, reutilizando compromissos em nuvem existentes.",
+        "author": "VP de Infraestrutura Cloud",
+        "role": "Operações Técnicas",
+        "company": "Provedor de Serviços Empresariais",
+        "metric": {
+          "value": "100%",
+          "label": "Otimização"
+        }
       },
       {
-        "quote": "O isolamento AMD SEV-SNP associado às atestações da FoundLab impediu o acesso root ou admin do provedor de cloud aos dados em RAM. Cirúrgico.",
-        "author": "Engenharia de Cloud",
-        "role": "SRE",
-        "company": "Infraestrutura Financeira",
-        "metric": { "value": "0", "label": "Vazamentos na infra" }
-      },
-      {
-        "quote": "Deslocar a responsabilidade da 'boa vontade de policies' para provas criptográficas reais transformou o risco do nosso Core Banking de liability para ativo.",
-        "author": "Conselho Deliberativo",
-        "role": "CISO",
-        "company": "Fintech Institucional",
-        "metric": { "value": "∞", "label": "Garantia Operacional" }
+        "quote": "A arquitetura REX Gemini Guard eliminou nosso trade-off entre conformidade e performance. Atendemos os frameworks regulatórios mais rigorosos mantendo o sigilo dos clientes.",
+        "author": "Diretor de Conformidade",
+        "role": "Chief Compliance Officer",
+        "company": "Instituição Regulada",
+        "metric": {
+          "value": "∞",
+          "label": "Auditabilidade"
+        }
       }
     ]
   },
   "pricing": {
-    "eyebrow": "Integração Enterprise",
-    "title": "Deploy via GCP",
-    "titleAccent": "infraestrutura programável.",
+    "eyebrow": "Modelo de Engajamento",
+    "title": "Eficiência Financeira",
+    "titleAccent": "e Técnica.",
     "plans": [
       {
-        "name": "POC: Sandbox REX",
-        "description": "Validação de isolamento TEE e geração de atestados em ambiente controlado.",
-        "priceLabel": "Sob Consulta",
+        "name": "GCP Marketplace",
+        "priceLabel": "CUD Drawdown",
+        "description": "Cada  gasto na FoundLab abate  do seu compromisso ativo com o Google Cloud.",
         "features": [
-          "Acesso ao Confidential Space Foundry",
-          "Auditoria simulada do Veritas Protocol",
-          "Acompanhamento direto via engenheiros da FoundLab",
-          "Benchmark e análise de latência arquitetural",
-          "Validado em 30 a 45 dias operacionais"
-        ],
-        "cta": "Engajar Engenharia"
-      },
-      {
-        "name": "FoundLab ATI: GCP Marketplace",
-        "description": "Implementação do REX Guard + Veritas Ledger diretamente em seu GCP Project.",
-        "priceLabel": "Via GCP CUDs",
-        "features": [
-          "Deploy infra-as-code acoplado no Google Cloud",
-          "Utilização eficiente do CUD billing existente",
-          "Garantia Zero-Persistência criptograficamente certificada",
-          "Motor UmbrellaKMS e WORM habilitados",
-          "Alinhamento rigoroso: CMN 5.274, BCB 538 e LGPD Art. 18",
-          "Arquitetura de alta-disponibilidade SLA 99.99%"
+          "Deploy Infra-as-Code no seu GCP",
+          "Procurement Bypass (Vendor: Google)",
+          "Alinhamento BCB 538 e LGPD",
+          "Suporte Enterprise 24/7"
         ],
         "cta": "Proceder via GCP",
         "highlight": true
       },
       {
-        "name": "FoundLab: Bare-Metal",
-        "description": "Cluster REX dedicado nos datacenters on-premise da sua organização.",
-        "priceLabel": "Acordo Enterprise",
+        "name": "Bare-Metal / On-Prem",
+        "priceLabel": "Enterprise",
+        "description": "Cluster REX dedicado nos datacenters da sua organização com isolamento aéreo.",
         "features": [
-          "Silício validado AMD SEV-SNP provido diretamente",
-          "Hardware atestado para isolamento aéreo",
-          "Suporte 24/7 dedicado",
-          "SLA customizado",
-          "Residência de dados local obrigatória",
-          "Hardware TEE certificado",
-          "Auditoria criptográfica completa",
-          "Arquitetura enterprise escalável"
+          "Hardware AMD SEV-SNP validado",
+          "Atestação de isolamento físico",
+          "SLA de latência customizado",
+          "Residência de dados local estrita"
         ],
         "cta": "Agendar Arquitetura"
       }
     ]
   },
   "cta": {
-    "title": "Pronto para arquitetar confiança?",
-    "description": "Conversa com nossos especialistas sobre sua infraestrutura de compliance.",
     "tagline": "Don't Trust. Verify.",
-    "button": "Agendar Demo"
+    "title": "Pronto para a Camada de Confiança?",
+    "description": "Transforme conformidade manual em garantias baseadas em física computacional.",
+    "button": "Iniciar Handshake"
+  },
+  "footer": {
+    "tagline": "Infraestrutura Auditável. A Camada de Confiança Programável.",
+    "columns": {
+      "product": "Produto",
+      "resources": "Recursos",
+      "company": "Empresa",
+      "legal": "Legal"
+    }
   }
 }

@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function CtaSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const t = useTranslations("cta");
   const sectionRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -51,13 +53,11 @@ export function CtaSection() {
               {/* Left content */}
               <div className="flex-1">
                 <h2 className="text-5xl md:text-6xl lg:text-[64px] font-display tracking-tight mb-8 leading-[0.95]">
-                  Compliance não deveria
-                  <br />
-                  ser um gargalo.
+                  {t('title')}
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Reduza ciclos de procurement de 18 meses para 4-8 semanas. Aproveite seus CUDs existentes via Google Cloud Marketplace e prove conformidade desde o primeiro dia.
+                  {t('description')}
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -65,7 +65,7 @@ export function CtaSection() {
                     size="lg"
                     className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
                   >
-                    Deploy via Google Cloud
+                    {t('button')}
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                   <Button
@@ -78,7 +78,7 @@ export function CtaSection() {
                 </div>
 
                 <p className="text-sm text-muted-foreground mt-8 font-mono">
-                  Don&apos;t Trust. Verify.
+                  {t('tagline')}
                 </p>
               </div>
 

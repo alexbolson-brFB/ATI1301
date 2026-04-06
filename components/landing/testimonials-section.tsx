@@ -2,39 +2,20 @@
 
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const testimonials = [
-  {
-    quote: "A arquitetura Zero-Persistência nos permitiu passar na auditoria do BACEN em tempo recorde. Provamos conformidade com CMN 5.274 sem expor nenhum dado sensível.",
-    author: "Carlos Mendes",
-    role: "CTO",
-    company: "Elite Capital",
-    metric: { value: "R$110M", label: "Risco mitigado" },
-  },
-  {
-    quote: "O tempo de compliance caiu de 16 horas para 21 minutos. O REX Guard transformou nossa governança de IA de um bloqueio em um acelerador de negócios.",
-    author: "Ana Luiza Ferreira",
-    role: "Head de Compliance",
-    company: "Necton/BTG",
-    metric: { value: "97%", label: "Redução tempo" },
-  },
-  {
-    quote: "Zero-Trust verdadeiro: nem mesmo o hyperscaler tem acesso aos nossos dados em processamento. O Protocolo Veritas prova cada decisão matematicamente.",
-    author: "Rodrigo Almeida",
-    role: "CISO",
-    company: "Banco Tier-1",
-    metric: { value: "0", label: "Exfiltrações" },
-  },
-  {
-    quote: "A taxa de erros em decisões de risco caiu 94%. Com o DEO, cada inferência de IA agora tem trilha de auditoria imutável e explicável.",
-    author: "Patricia Lima",
-    role: "VP de Tecnologia",
-    company: "Fintech Regulada",
-    metric: { value: "94%", label: "Menos erros" },
-  },
-];
+type UseCaseItem = {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  metric: { value: string; label: string };
+};
 
 export function TestimonialsSection() {
+  const t = useTranslations("testimonials");
+  const useCases = t.raw("items") as UseCaseItem[];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [direction, setDirection] = useState<"left" | "right">("right");
@@ -55,7 +36,7 @@ export function TestimonialsSection() {
   useEffect(() => {
     const interval = setInterval(() => {
       setDirection("right");
-      setActiveIndex((prev) => (prev + 1) % testimonials.length);
+      setActiveIndex((prev) => (prev + 1) % useCases.length);
     }, 8000);
     return () => clearInterval(interval);
   }, []);
@@ -67,15 +48,15 @@ export function TestimonialsSection() {
 
   const goPrev = () => {
     setDirection("left");
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setActiveIndex((prev) => (prev - 1 + useCases.length) % useCases.length);
   };
 
   const goNext = () => {
     setDirection("right");
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    setActiveIndex((prev) => (prev + 1) % useCases.length);
   };
 
-  const activeTestimonial = testimonials[activeIndex];
+  const activeUseCase = useCases[activeIndex];
 
   return (
     <section ref={sectionRef} className="relative py-32 lg:py-40 bg-foreground text-background overflow-hidden">
@@ -88,13 +69,13 @@ export function TestimonialsSection() {
           <div>
             <span className="inline-flex items-center gap-3 text-sm font-mono text-background/40 mb-4">
               <span className="w-12 h-px bg-background/20" />
-              Casos de Sucesso
+              {t('title')}
             </span>
             <h2 className={`text-4xl lg:text-5xl font-display transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}>
-              Resultados que
-              <span className="text-background/40"> resistem a auditorias.</span>
+              {t('subtitle')}
+              <span className="text-background/40">{t('titleAccent')}</span>
             </h2>
           </div>
           
@@ -119,30 +100,26 @@ export function TestimonialsSection() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           {/* Quote side */}
           <div className="lg:col-span-7 relative">
-            {/* Large quote mark */}
-            <span className="absolute -left-4 -top-8 text-[200px] font-display text-background/5 leading-none select-none">
-              &ldquo;
-            </span>
             
             <div className="relative">
               <blockquote 
                 key={activeIndex}
                 className="text-3xl lg:text-4xl xl:text-5xl font-display leading-[1.2] tracking-tight animate-fadeSlideIn"
               >
-                {activeTestimonial.quote}
+                {activeUseCase.quote}
               </blockquote>
 
               {/* Author */}
               <div className="mt-12 flex items-center gap-6">
                 <div className="w-14 h-14 rounded-full bg-background/10 flex items-center justify-center">
                   <span className="font-display text-xl">
-                    {activeTestimonial.author.charAt(0)}
+                    {activeUseCase.author.charAt(0)}
                   </span>
                 </div>
                 <div>
-                  <p className="text-lg font-medium">{activeTestimonial.author}</p>
+                  <p className="text-lg font-medium">{activeUseCase.author}</p>
                   <p className="text-background/60">
-                    {activeTestimonial.role}, {activeTestimonial.company}
+                    {activeUseCase.role} &mdash; {activeUseCase.company}
                   </p>
                 </div>
               </div>
@@ -152,27 +129,27 @@ export function TestimonialsSection() {
           {/* Metric cards side */}
           <div className="lg:col-span-5 flex flex-col justify-center gap-6">
             {/* Active metric - Large */}
-            <div 
+            <div
               key={`metric-${activeIndex}`}
               className="p-10 border border-background/20 bg-background/5 animate-fadeSlideIn"
             >
               <span className="text-7xl lg:text-8xl font-display block mb-4">
-                {activeTestimonial.metric.value}
+                {activeUseCase.metric.value}
               </span>
               <span className="text-lg text-background/60">
-                {activeTestimonial.metric.label}
+                {activeUseCase.metric.label}
               </span>
             </div>
 
             {/* Progress indicators */}
             <div className="flex gap-2">
-              {testimonials.map((_, idx) => (
+              {useCases.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => goTo(idx)}
                   className="flex-1 h-1 bg-background/20 overflow-hidden"
                 >
-                  <div 
+                  <div
                     className={`h-full bg-background transition-all duration-300 ${
                       idx === activeIndex ? "w-full" : idx < activeIndex ? "w-full opacity-50" : "w-0"
                     }`}
@@ -185,16 +162,16 @@ export function TestimonialsSection() {
             {/* Company list */}
             <div className="mt-4 pt-6 border-t border-background/10">
               <span className="text-xs font-mono text-background/30 uppercase tracking-widest block mb-4">
-                Empresas em destaque
+                {t('companyLabel')}
               </span>
               <div className="flex flex-wrap gap-3">
-                {testimonials.map((t, idx) => (
+                {useCases.map((t, idx) => (
                   <button
                     key={t.company}
                     onClick={() => goTo(idx)}
                     className={`px-4 py-2 text-sm border transition-all ${
-                      idx === activeIndex 
-                        ? "border-background/40 text-background" 
+                      idx === activeIndex
+                        ? "border-background/40 text-background"
                         : "border-background/10 text-background/40 hover:border-background/30"
                     }`}
                   >

@@ -108,7 +108,14 @@ function BlurWord({ word, trigger }: { word: string; trigger: number }) {
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
-  const t = useTranslations();
+  const t = useTranslations("hero");
+
+  const words = [
+    t("headline2_verify"),
+    t("headline2_prove"),
+    t("headline2_attest"),
+    t("headline2_audit"),
+  ];
 
   useEffect(() => {
     setIsVisible(true);
@@ -119,7 +126,7 @@ export function HeroSection() {
       setWordIndex((prev) => (prev + 1) % words.length);
     }, 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [words.length]);
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
@@ -171,7 +178,7 @@ export function HeroSection() {
         >
           <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
             <span className="w-8 h-px bg-white/30" />
-            {t('hero.eyebrow')}
+            {t('eyebrow')}
           </span>
         </div>
         
@@ -182,7 +189,7 @@ export function HeroSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="block">Don&apos;t Trust.</span>
+            <span className="block">{t('headline1')}</span>
             <span className="block">
               <span className="relative inline-block">
                 <BlurWord word={words[wordIndex]} trigger={wordIndex} />
@@ -197,9 +204,7 @@ export function HeroSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          Não criamos apps.
-          <br />
-          Arquitetamos a Camada de Confiança Programável.
+          {t('subheadline')}
         </p>
         </div>
       </div>
@@ -211,12 +216,8 @@ export function HeroSection() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
-          {[
-            { value: "0", label: "dados armazenados" },
-            { value: "99.99%", label: "SLA garantido" },
-            { value: "∞", label: "auditabilidade" },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-2">
+          {(t.raw('stats') as any[]).map((stat, i) => (
+            <div key={i} className="flex flex-col gap-2">
               <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
               <span className="text-xs text-white/50 leading-tight">
                 {stat.label}

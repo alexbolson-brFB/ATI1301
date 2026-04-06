@@ -32,9 +32,23 @@ const securityFeatures = [
 
 const certifications = ["SOC 2", "ISO 27001", "CMN 5.274", "LGPD"];
 
+import { useTranslations } from "next-intl";
+
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
+  const t = useTranslations("security");
+
+  const securityFeaturesStatic = [
+    { icon: Shield, image: "/images/enclave.jpg" },
+    { icon: Lock, image: "/images/zero-trust.jpg" },
+    { icon: Eye, image: "/images/ledger.jpg" },
+    { icon: FileCheck, image: "/images/hardware-lineage.jpg" },
+  ];
+
+  const features = t.raw("features") as { title: string; description: string }[];
+  const certifications = t.raw("certifications") as string[];
+
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -51,10 +65,10 @@ export function SecuritySection() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveFeature((prev) => (prev + 1) % securityFeatures.length);
+      setActiveFeature((prev) => (prev + 1) % features.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [features.length]);
 
   return (
     <section id="security" ref={sectionRef} className="relative py-32 lg:py-40 overflow-hidden">
@@ -67,16 +81,16 @@ export function SecuritySection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <span className="w-12 h-px bg-foreground/20" />
-            Segurança
+            {t('title')}
           </span>
           
           {/* Title — full width */}
           <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            Confiança
+            {t('title')}
             <br />
-            <span className="text-muted-foreground">por Design.</span>
+            <span className="text-muted-foreground">{t('titleAccent')}</span>
           </h2>
           
           {/* Description — below title */}
@@ -84,7 +98,7 @@ export function SecuritySection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              Quatro pilares de infraestrutura imutável: enclaves isolados, identidades efêmeras, auditoria criptográfica e rastreabilidade no silício.
+              {t('description')}
             </p>
           </div>
         </div>
@@ -97,11 +111,11 @@ export function SecuritySection() {
           }`}>
             {/* Dynamic feature image with cross-fade — desktop only */}
             <div className="absolute inset-0 pointer-events-none items-center justify-end hidden lg:flex">
-              {securityFeatures.map((feature, index) => (
+              {securityFeaturesStatic.map((feature, index) => (
                 <img
                   key={feature.image}
                   src={feature.image}
-                  alt={feature.title}
+                  alt=""
                   className="absolute h-3/4 w-3/4 object-contain object-right transition-opacity duration-500"
                   style={{ opacity: activeFeature === index ? 0.85 : 0 }}
                 />
@@ -134,21 +148,44 @@ export function SecuritySection() {
 
           {/* Feature cards stack */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            {securityFeatures.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`p-6 border transition-all duration-500 cursor-default ${
-                  activeFeature === index 
-                    ? "border-foreground/30 bg-foreground/[0.04]" 
-                    : "border-foreground/10"
-                } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}
-                style={{ transitionDelay: `${index * 80}ms` }}
-                onClick={() => setActiveFeature(index)}
-                onMouseEnter={() => setActiveFeature(index)}
-              >
-                <div className="flex items-start gap-4">
-                  <div className={`shrink-0 w-10 h-10 flex items-center justify-center border transition-colors ${
+            {features.map((feature, index) => {
+              const Icon = securityFeaturesStatic[index].icon;
+              return (
+                <div
+                  key={index}
+                  className={`p-6 border transition-all duration-500 cursor-default ${
                     activeFeature === index 
+                      ? "border-foreground/30 bg-foreground/[0.04]" 
+                      : "border-foreground/10"
+                  } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                  onClick={() => setActiveFeature(index)}
+                  onMouseEnter={() => setActiveFeature(index)}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`shrink-0 w-10 h-10 flex items-center justify-center border transition-colors ${
+                      activeFeature === index ? "border-foreground/40 bg-foreground text-background" : "border-foreground/10 text-foreground"
+                    }`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-display mb-2">{feature.title}</h3>
+                      <p className={`text-muted-foreground text-sm leading-relaxed transition-all duration-500 ${
+                        activeFeature === index ? "h-auto opacity-100 visible" : "h-0 opacity-0 invisible overflow-hidden"
+                      }`}>
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}                    activeFeature === index 
                       ? "border-foreground bg-foreground text-background" 
                       : "border-foreground/20"
                   }`}>

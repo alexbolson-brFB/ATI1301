@@ -56,40 +56,31 @@ const plans = [
   },
 ];
 
+import { useTranslations } from "next-intl";
+
 export function PricingSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const t = useTranslations("pricing");
+  const plans = t.raw("plans") as { name: string; description: string; priceLabel: string; features: string[]; cta: string; highlight?: boolean }[];
+
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="pricing" ref={sectionRef} className="relative py-32 lg:py-40">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+// ...existing code...
         {/* Header - Dramatic offset */}
         <div className="grid lg:grid-cols-12 gap-8 mb-20">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8">
               <span className="w-12 h-px bg-foreground/30" />
-              Implantação Rápida
+              {t('eyebrow')}
             </span>
             <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              Deploy em
+              {t('title')}
               <br />
-              <span className="text-stroke">semanas, não meses.</span>
+              <span className="text-stroke">{t('titleAccent')}</span>
             </h2>
           </div>
+// ...existing code...
           
           <div className="lg:col-span-5 relative p-0 h-96 lg:h-auto">
             {/* Whale image */}
