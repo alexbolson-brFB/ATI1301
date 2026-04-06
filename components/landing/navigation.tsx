@@ -3,16 +3,18 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const navLinks = [
-  { name: "Protocolo Veritas", href: "#features"      },
-  { name: "Arquitetura",       href: "#how-it-works"  },
-  { name: "Infraestrutura",    href: "#infra"         },
-  { name: "Ecossistema",       href: "#integrations"  },
-  { name: "Segurança",         href: "#security"      },
+const navLinksHrefs = [
+  { key: "protocol", href: "#features" },
+  { key: "architecture", href: "#how-it-works" },
+  { key: "infrastructure", href: "#infra" },
+  { key: "ecosystem", href: "#integrations" },
+  { key: "security", href: "#security" },
 ];
 
 export function Navigation() {
+  const t = useTranslations("nav");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -52,13 +54,13 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-12">
-            {navLinks.map((link) => (
+            {navLinksHrefs.map((link) => (
               <a
-                key={link.name}
+                key={link.key}
                 href={link.href}
                 className={`text-sm transition-colors duration-300 relative group ${isScrolled ? "text-foreground/70 hover:text-foreground" : "text-white/70 hover:text-white"}`}
               >
-                {link.name}
+                {t(link.key)}
                 <span className={`absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full ${isScrolled ? "bg-foreground" : "bg-white"}`} />
               </a>
             ))}
@@ -105,9 +107,9 @@ export function Navigation() {
         <div className="flex flex-col h-full px-8 pt-28 pb-8">
           {/* Navigation Links */}
           <div className="flex-1 flex flex-col justify-center gap-8">
-            {navLinks.map((link, i) => (
+            {navLinksHrefs.map((link, i) => (
               <a
-                key={link.name}
+                key={link.key}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-5xl font-display text-foreground hover:text-muted-foreground transition-all duration-500 ${
@@ -117,7 +119,7 @@ export function Navigation() {
                 }`}
                 style={{ transitionDelay: isMobileMenuOpen ? `${i * 75}ms` : "0ms" }}
               >
-                {link.name}
+                {t(link.key)}
               </a>
             ))}
           </div>

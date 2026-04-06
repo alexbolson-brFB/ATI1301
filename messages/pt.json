@@ -37,38 +37,38 @@
     "items": [
       {
         "number": "01",
-        "title": "Ingestão Blindada",
-        "description": "Coleta de prompts via canais criptografados com validação de integridade de ponta a ponta.",
+        "title": "Processamento em Memória Volátil",
+        "description": "Dados sensíveis são processados exclusivamente em RAM isolada dentro de enclaves TEE. Nenhuma persistência em disco = nenhuma superfície de ataque para exfiltração.",
         "stats": {
-          "value": "mTLS",
-          "label": "Segurança"
+          "value": "0",
+          "label": "dados em disco"
         }
       },
       {
         "number": "02",
-        "title": "Avaliação de Políticas",
-        "description": "Verificação em tempo real contra frameworks regulatórios como BCB 538 e EU AI Act.",
+        "title": "Protocolo de Atestação",
+        "description": "Cada operação gera um atestado criptográfico imutável que prova conformidade. Sem nunca armazenar o dado original, você possui prova matemática de que tudo aconteceu como esperado.",
         "stats": {
           "value": "100%",
-          "label": "Cobertura"
+          "label": "auditabilidade criptográfica"
         }
       },
       {
         "number": "03",
-        "title": "Execução em Enclave",
-        "description": "Inferência estritamente em RAM dentro de enclaves efêmeros TEE (AMD SEV-SNP).",
+        "title": "Extração de Rationale",
+        "description": "Inteligência artificial explicável que extrai a lógica por trás de decisões automatizadas. Máscara de PIIs automática e guardrails semânticos antes de qualquer processamento.",
         "stats": {
-          "value": "0",
-          "label": "Bytes em disco"
+          "value": "<520ms",
+          "label": "latência média"
         }
       },
       {
         "number": "04",
-        "title": "Selo Criptográfico",
-        "description": "Geração de hash SHA-256 e assinatura digital do par I/O vinculada ao hardware.",
+        "title": "Apagamento Termodinâmico",
+        "description": "Ao fim da sessão, as chaves são destruídas no KMS e a sessão expira. Impossível recuperar dados — conformidade simultânea com LGPD e CMN 5.274/2025.",
         "stats": {
-          "value": "DEO",
-          "label": "Evidência"
+          "value": "∞",
+          "label": "direito ao apagamento"
         }
       }
     ]
@@ -185,6 +185,78 @@
       "resources": "Recursos",
       "company": "Empresa",
       "legal": "Legal"
-    }
+    },
+    "links": {
+      "Produto": [
+        {
+          "name": "Arquitetura",
+          "href": "#features"
+        },
+        {
+          "name": "Como Funciona",
+          "href": "#how-it-works"
+        },
+        {
+          "name": "Segurança",
+          "href": "#security"
+        },
+        {
+          "name": "Integrações",
+          "href": "#integrations"
+        }
+      ],
+      "Recursos": [
+        {
+          "name": "Documentação",
+          "href": "#"
+        },
+        {
+          "name": "Preços",
+          "href": "#pricing"
+        },
+        {
+          "name": "Status",
+          "href": "#"
+        }
+      ],
+      "Empresa": [
+        {
+          "name": "Sobre",
+          "href": "#"
+        },
+        {
+          "name": "Contato",
+          "href": "mailto:contact@foundlab.io"
+        },
+        {
+          "name": "Blog",
+          "href": "#"
+        }
+      ],
+      "Legal": [
+        {
+          "name": "Privacidade",
+          "href": "#"
+        },
+        {
+          "name": "Termos",
+          "href": "#"
+        }
+      ]
+    },
+    "social": [
+      {
+        "name": "Twitter",
+        "href": "#"
+      },
+      {
+        "name": "GitHub",
+        "href": "#"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "#"
+      }
+    ]
   }
 }

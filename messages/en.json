@@ -37,38 +37,38 @@
     "items": [
       {
         "number": "01",
-        "title": "Shielded Ingestion",
-        "description": "Prompt ingestion via encrypted channels with end-to-end integrity validation.",
+        "title": "Volatile Memory Processing",
+        "description": "Sensitive data is processed exclusively in isolated RAM within TEE enclaves. Zero disk persistence = zero attack surface for exfiltration.",
         "stats": {
-          "value": "mTLS",
-          "label": "Security"
+          "value": "0",
+          "label": "bytes on disk"
         }
       },
       {
         "number": "02",
-        "title": "Policy Evaluation",
-        "description": "Real-time rule matching against regulatory frameworks like BCB 538 and EU AI Act.",
+        "title": "Attestation Protocol",
+        "description": "Every operation generates an immutable cryptographic attestation that proves compliance. Without ever storing the original data, you possess mathematical proof that everything happened as expected.",
         "stats": {
           "value": "100%",
-          "label": "Coverage"
+          "label": "cryptographic auditability"
         }
       },
       {
         "number": "03",
-        "title": "Enclave Execution",
-        "description": "Strictly RAM-only inference inside ephemeral TEE enclaves (AMD SEV-SNP).",
+        "title": "Rationale Extraction",
+        "description": "Explainable AI that extracts the logic behind automated decisions. Automatic PII masking and semantic guardrails before any processing.",
         "stats": {
-          "value": "0",
-          "label": "Disk Writes"
+          "value": "<520ms",
+          "label": "average latency"
         }
       },
       {
         "number": "04",
-        "title": "Cryptographic Seal",
-        "description": "SHA-256 hash generation and digital signature of the I/O pair bound to hardware.",
+        "title": "Thermodynamic Erasure",
+        "description": "At session end, keys are destroyed in KMS and session expires. Impossible to recover data — simultaneous compliance with LGPD and CMN 5.274/2025.",
         "stats": {
-          "value": "DEO",
-          "label": "Evidence"
+          "value": "∞",
+          "label": "right to erasure"
         }
       }
     ]
@@ -185,6 +185,78 @@
       "resources": "Resources",
       "company": "Company",
       "legal": "Legal"
-    }
+    },
+    "links": {
+      "Product": [
+        {
+          "name": "Architecture",
+          "href": "#features"
+        },
+        {
+          "name": "How It Works",
+          "href": "#how-it-works"
+        },
+        {
+          "name": "Security",
+          "href": "#security"
+        },
+        {
+          "name": "Integrations",
+          "href": "#integrations"
+        }
+      ],
+      "Resources": [
+        {
+          "name": "Documentation",
+          "href": "#"
+        },
+        {
+          "name": "Pricing",
+          "href": "#pricing"
+        },
+        {
+          "name": "Status",
+          "href": "#"
+        }
+      ],
+      "Company": [
+        {
+          "name": "About",
+          "href": "#"
+        },
+        {
+          "name": "Contact",
+          "href": "mailto:contact@foundlab.io"
+        },
+        {
+          "name": "Blog",
+          "href": "#"
+        }
+      ],
+      "Legal": [
+        {
+          "name": "Privacy",
+          "href": "#"
+        },
+        {
+          "name": "Terms",
+          "href": "#"
+        }
+      ]
+    },
+    "social": [
+      {
+        "name": "Twitter",
+        "href": "#"
+      },
+      {
+        "name": "GitHub",
+        "href": "#"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "#"
+      }
+    ]
   }
 }

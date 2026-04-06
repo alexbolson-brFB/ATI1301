@@ -1,33 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const features = [
-  {
-    number: "01",
-    title: "Processamento em Memória Volátil",
-    description: "Dados sensíveis são processados exclusivamente em RAM isolada dentro de enclaves TEE. Nenhuma persistência em disco = nenhuma superfície de ataque para exfiltração.",
-    stats: { value: "0", label: "dados em disco" },
-  },
-  {
-    number: "02",
-    title: "Protocolo de Atestação",
-    description: "Cada operação gera um atestado criptográfico imutável que prova conformidade. Sem nunca armazenar o dado original, você possui prova matemática de que tudo aconteceu como esperado.",
-    stats: { value: "100%", label: "auditabilidade criptográfica" },
-  },
-  {
-    number: "03",
-    title: "Extração de Rationale",
-    description: "Inteligência artificial explicável que extrai a lógica por trás de decisões automatizadas. Máscara de PIIs automática e guardrails semânticos antes de qualquer processamento.",
-    stats: { value: "<520ms", label: "latência média" },
-  },
-  {
-    number: "04",
-    title: "Apagamento Termodinâmico",
-    description: "Ao fim da sessão, as chaves são destruídas no KMS e a sessão expira. Impossível recuperar dados — conformidade simultânea com LGPD e CMN 5.274/2025.",
-    stats: { value: "∞", label: "direito ao apagamento" },
-  },
-];
+import { useTranslations } from "next-intl";
 
 // Floating dot particles visualization
 function ParticleVisualization() {
@@ -129,6 +103,8 @@ function ParticleVisualization() {
 }
 
 export function FeaturesSection() {
+  const t = useTranslations("features");
+  const features = t.raw("items") as { number: string; title: string; description: string; stats: { value: string; label: string } }[];
   const [isVisible, setIsVisible] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -158,23 +134,23 @@ export function FeaturesSection() {
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
                 <span className="w-12 h-px bg-foreground/30" />
-                Arquitetura Audável
+                {t('eyebrow')}
               </span>
               <h2
                 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                Zero-Persistência
+                {t('title')}
                 <br />
-                <span className="text-muted-foreground">matematicamente provada.</span>
+                <span className="text-muted-foreground">{t('titleAccent')}</span>
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pb-4">
               <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
-                Quatro camadas de defesa em profundidade: dados nunca persistem, identidades expiram, auditoria é imutável, e tudo é rastreável no hardware.
+                {t('description')}
               </p>
             </div>
           </div>

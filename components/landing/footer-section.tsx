@@ -1,37 +1,13 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-
-const footerLinks = {
-  Produto: [
-    { name: "Arquitetura", href: "#features" },
-    { name: "Como Funciona", href: "#how-it-works" },
-    { name: "Segurança", href: "#security" },
-    { name: "Integrações", href: "#integrations" },
-  ],
-  Recursos: [
-    { name: "Documentação", href: "#" },
-    { name: "Preços", href: "#pricing" },
-    { name: "Status", href: "#" },
-  ],
-  Empresa: [
-    { name: "Sobre", href: "#" },
-    { name: "Contato", href: "mailto:contact@foundlab.io" },
-    { name: "Blog", href: "#" },
-  ],
-  Legal: [
-    { name: "Privacidade", href: "#" },
-    { name: "Termos", href: "#" },
-  ],
-};
-
-const socialLinks = [
-  { name: "Twitter", href: "#" },
-  { name: "GitHub", href: "#" },
-  { name: "LinkedIn", href: "#" },
-];
+import { useTranslations } from "next-intl";
 
 export function FooterSection() {
+  const t = useTranslations("footer");
+  const footerLinks = t.raw("links") as Record<string, { name: string; href: string }[]>;
+  const socialLinks = t.raw("social") as { name: string; href: string }[];
+
   return (
     <footer className="relative bg-black">
       {/* Panoramic banner image */}
@@ -59,7 +35,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Infraestrutura Auditável. A Camada de Confiança Programável.
+                {t('tagline')}
               </p>
 
               {/* Social Links */}
