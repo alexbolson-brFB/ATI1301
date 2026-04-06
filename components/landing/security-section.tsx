@@ -153,7 +153,7 @@ export function SecuritySection() {
               return (
                 <div
                   key={index}
-                  className={`p-6 border transition-all duration-500 cursor-default ${
+                  className={`p-6 border transition-all duration-500 cursor-default hover:animate-glow-pulse ${
                     activeFeature === index 
                       ? "border-foreground/30 bg-foreground/[0.04]" 
                       : "border-foreground/10"

@@ -161,7 +161,7 @@ export function FeaturesSection() {
           {features.map((feature, index) => (
             <div 
               key={feature.number}
-              className={`relative bg-black border border-foreground/10 p-8 lg:p-10 overflow-hidden group transition-all duration-700 hover:border-foreground/30 ${
+              className={`relative bg-black border border-foreground/10 p-8 lg:p-10 overflow-hidden group transition-all duration-700 hover:border-foreground/30 hover:animate-glow-pulse ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}

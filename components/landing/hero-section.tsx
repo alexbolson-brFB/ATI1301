@@ -130,6 +130,16 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 z-0 opacity-30">
+        <div className="absolute inset-0 animate-gradient"
+          style={{
+            background: "linear-gradient(-45deg, #236, #15a, #3d5a80, #236)",
+            backgroundSize: "200% 200%",
+          }}
+        />
+      </div>
+      
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <img

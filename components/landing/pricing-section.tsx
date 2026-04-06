@@ -62,7 +62,7 @@ export function PricingSection() {
             {plans.map((plan, index) => (
               <div
                 key={plan.name}
-                className={`relative bg-background border transition-all duration-700 ${
+                className={`relative bg-background border transition-all duration-700 hover:animate-glow-pulse ${
                   plan.highlight 
                     ? "border-foreground lg:-mx-2 lg:z-10 lg:scale-105" 
                     : "border-foreground/10 lg:first:-mr-2 lg:last:-ml-2"
