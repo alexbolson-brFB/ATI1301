@@ -2,60 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Check, Zap } from "lucide-react";
-
-const plans = [
-  {
-    name: "POC",
-    description: "Validação de conformidade em sandbox isolado",
-    price: { monthly: null, annual: null },
-    priceLabel: "Sob consulta",
-    features: [
-      "Ambiente isolado totalmente seguro",
-      "Demonstração completa da plataforma",
-      "Suporte técnico direto",
-      "Viabilidade arquitetural mapeada",
-      "Até 30 dias de prova de conceito",
-    ],
-    cta: "Solicitar POC",
-    highlight: false,
-  },
-  {
-    name: "GCP Marketplace",
-    description: "Deploy em produção via Google Cloud em 4-8 semanas",
-    price: { monthly: null, annual: null },
-    priceLabel: "Via CUDs",
-    features: [
-      "Faturamento consolidado GCP",
-      "Aproveitamento de Committed Use Discounts",
-      "Procura simplificado",
-      "Zero-Persistência certificado",
-      "Atestação criptográfica nativa",
-      "CMN 5.274 + LGPD compliance",
-      "SLA 99.99% garantido",
-    ],
-    cta: "Deploy via GCP",
-    highlight: true,
-  },
-  {
-    name: "On-Premise",
-    description: "Infraestrutura dedicada em seu data center",
-    price: { monthly: null, annual: null },
-    priceLabel: "Enterprise",
-    features: [
-      "Deploy em hardware próprio",
-      "Isolamento físico garantido",
-      "Suporte 24/7 dedicado",
-      "SLA customizado",
-      "Residência de dados local obrigatória",
-      "Hardware TEE certificado",
-      "Auditoria criptográfica completa",
-      "Arquitetura enterprise escalável",
-    ],
-    cta: "Agendar Arquitetura",
-    highlight: false,
-  },
-];
-
 import { useTranslations } from "next-intl";
 
 export function PricingSection() {
@@ -64,7 +10,22 @@ export function PricingSection() {
   const plans = t.raw("plans") as { name: string; description: string; priceLabel: string; features: string[]; cta: string; highlight?: boolean }[];
 
   const sectionRef = useRef<HTMLElement>(null);
-// ...existing code...
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="pricing" ref={sectionRef} className="relative py-32 lg:py-40 overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header - Dramatic offset */}
         <div className="grid lg:grid-cols-12 gap-8 mb-20">
           <div className="lg:col-span-7">
@@ -80,7 +41,6 @@ export function PricingSection() {
               <span className="text-stroke">{t('titleAccent')}</span>
             </h2>
           </div>
-// ...existing code...
           
           <div className="lg:col-span-5 relative p-0 h-96 lg:h-auto">
             {/* Whale image */}
@@ -93,7 +53,6 @@ export function PricingSection() {
                 className="w-full h-full object-contain object-center"
               />
             </div>
-
           </div>
         </div>
 

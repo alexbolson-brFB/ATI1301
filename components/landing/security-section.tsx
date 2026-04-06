@@ -185,22 +185,4 @@ export function SecuritySection() {
       </div>
     </section>
   );
-}                    activeFeature === index 
-                      ? "border-foreground bg-foreground text-background" 
-                      : "border-foreground/20"
-                  }`}>
-                    <feature.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium mb-1">{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground">{feature.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }
