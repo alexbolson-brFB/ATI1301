@@ -5,40 +5,46 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     number: "01",
-    title: "Ingestão",
-    subtitle: "via Reverse Proxy",
-    description: "Capturamos dados sensíveis via proxy mTLS seguro, sem acessar seu código-fonte. A Doutrina da Caixa Preta garante: sua propriedade intelectual permanece intocada.",
-    code: `// REX Guard Ingestion
-const session = await ati.ingest({
-  mode: 'ephemeral',
-  transport: 'mTLS-reverse-proxy',
+    title: "Interceptação",
+    subtitle: "REX Guard como Proxy mTLS",
+    description: "REX Guard se insere como proxy de segurança entre seu cliente GenAI e o modelo. Captura tráfego sensível via mTLS sem nunca acessar código-fonte do cliente — a Doutrina da Caixa Preta em prática.",
+    code: `// REX Guard — Proxy Interception
+const session = await rexGuard.intercept({
+  mode: 'reverse-proxy',
+  transport: 'mTLS',
   pii: 'dynamic-masking',
-  blackbox: true // never access source
+  blackbox: true,       // never access client source
+  burnEngine: 'active'  // OFAC/SANCTION pre-check
 })`,
   },
   {
     number: "02",
     title: "Processamento",
-    subtitle: "isolado em RAM",
-    description: "Execução em containers efêmeros (Cloud Run Gen 2) com zero escrita em disco. Enclaves TEE AMD SEV-SNP garantem que nem o hyperscaler acessa seus dados em processamento.",
+    subtitle: "Enclave AMD SEV-SNP",
+    description: "Execução em Cloud Run Gen2 com zero escrita em disco. Enclaves TEE AMD SEV-SNP garantem que nem a GCP, nem a FoundLab, nem nenhum hyperscaler acessa dados em processamento. Fail-Closed: KMS offline bloqueia inferência.",
     code: `await session.process({
-  runtime: 'cloud-run-gen2',
-  isolation: 'hardware-tee',
-  persistence: 'zero',
-  enclave: 'AMD-SEV-SNP'
+  runtime:     'cloud-run-gen2',
+  isolation:   'AMD-SEV-SNP',   // hardware TEE
+  persistence: 'zero',          // del + gc.collect()
+  guardian:    'vertex-ai',     // Guardian AI filter
+  failClosed:  true             // KMS down = block
 })`,
   },
   {
     number: "03",
-    title: "Aniquilação",
-    subtitle: "com geração de prova",
-    description: "Dado sensível destruído via SIGKILL + Crypto-Shredding. Um hash criptográfico (DEO) é carimbado no ledger imutável. Prova matemática de conformidade sem o dado original.",
-    code: `foundlab.finalize({
-  destroy: 'SIGKILL',
-  cryptoShred: 'KMS-purge',
-  evidence: 'DEO-hash',
-  ledger: 'WORM-BigQuery'
+    title: "Atestação & Apagamento",
+    subtitle: "DEO Hash + VeritasChain WORM",
+    description: "Dado sensível destruído via SIGKILL + Crypto-Shredding no UmbrellaKMS. Um Data Evidence Object (DEO) é carimbado no ledger WORM via VeritasChain. Prova criptográfica auditável pelo BACEN — sem o dado original.",
+    code: `rexGuard.finalize({
+  destroy:      'SIGKILL',
+  cryptoShred:  'UmbrellaKMS-purge',
+  evidence: {
+    type:   'DEO',           // Data Evidence Object
+    ledger: 'VeritasChain',  // SHA-256 hash-chain
+    store:  'BigQuery-WORM'  // append-only
+  }
 })
+// lock_hash = SHA256(index+ts+actor+action+artifact+prev_hash)
 // Auditável pelo BACEN sem PII`,
   },
 ];
@@ -49,7 +55,6 @@ export function HowItWorksSection() {
   const [revealedSteps, setRevealedSteps] = useState<boolean[]>([false, false, false]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const stepsContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -105,23 +110,22 @@ export function HowItWorksSection() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/[0.02] blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header — titre + image cerisier */}
+        {/* Header */}
         <div className="relative mb-0 lg:mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
-          {/* Titre colonne gauche */}
           <div className="overflow-hidden pb-0 lg:pb-32">
             <div className={`transition-all duration-1000 ${isVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}>
               <span className="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-8">
                 <span className="w-12 h-px bg-white/20" />
-                Ciclo de Vida Efêmero
+                Ciclo de Vida Efêmero — REX Guard
               </span>
             </div>
-            
+
             <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.85] transition-all duration-1000 delay-100 ${
               isVisible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
             }`}>
-              <span className="block">Ingerir.</span>
+              <span className="block">Interceptar.</span>
               <span className="block text-white/30">Processar.</span>
-              <span className="block text-white/10">Aniquilar.</span>
+              <span className="block text-white/10">Atestar.</span>
             </h2>
           </div>
 
@@ -200,23 +204,21 @@ export function HowItWorksSection() {
                 {step.subtitle}
               </span>
 
-              {/* Description */}
-              <p className={`text-white/60 leading-relaxed transition-all duration-300 ${
-                activeStep === index ? "opacity-100" : "opacity-60"
-              }`}>
-                {step.description}
-              </p>
+              {/* Code preview — visible when active */}
+              {activeStep === index && (
+                <div className="mt-4 p-4 bg-black/60 border border-white/10 rounded-sm overflow-x-auto">
+                  <pre className="text-xs font-mono text-[#eca8d6]/80 leading-relaxed whitespace-pre">
+                    {step.code}
+                  </pre>
+                </div>
+              )}
 
-              {/* Active indicator bottom bar */}
               <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#eca8d6] to-transparent transition-all duration-500 origin-left ${
                 activeStep === index ? "scale-x-100" : "scale-x-0"
               }`} />
             </button>
           ))}
         </div>
-
-        {/* Code Preview - Large terminal */}
-        
       </div>
 
       <style jsx>{`

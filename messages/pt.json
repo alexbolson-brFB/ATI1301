@@ -4,28 +4,28 @@
     "ecosystem": "Ecossistema",
     "infrastructure": "Infraestrutura",
     "security": "Segurança",
-    "protocol": "Protocolo Veritas"
+    "protocol": "REX Guard"
   },
   "hero": {
-    "eyebrow": "Auditable Trust Infrastructure",
+    "eyebrow": "REX Guard — Runtime Execution Guard",
     "headline1": "Don't Trust.",
     "headline2_verify": "Verify",
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "Store Nothing. Prove Everything. Projetamos a Camada de Confiança Programável para instituições Tier-1, transformando conformidade em física computacional.",
+    "subheadline": "O proxy de segurança GenAI para bancos Tier-1. Processa PII em enclaves TEE, prova conformidade com BCB 538/2025 e LGPD criptograficamente, apaga o dado original. Sem retenção. Sem exposição. Sem negociação regulatória.",
     "stats": [
       {
         "value": "0",
-        "label": "dados em disco"
+        "label": "bytes persistidos em disco"
       },
       {
-        "value": "99.99%",
-        "label": "SLA garantido"
+        "value": "<520ms",
+        "label": "latência P95"
       },
       {
         "value": "∞",
-        "label": "auditabilidade"
+        "label": "direito ao apagamento (LGPD Art. 18)"
       }
     ]
   },

@@ -1,0 +1,229 @@
+{
+  "nav": {
+    "architecture": "Arquitetura",
+    "ecosystem": "Ecossistema",
+    "infrastructure": "Infraestrutura",
+    "security": "Segurança",
+    "protocol": "REX Guard"
+  },
+  "hero": {
+    "eyebrow": "REX Guard — Runtime Execution Guard",
+    "headline1": "Don't Trust.",
+    "headline2_verify": "Verify",
+    "headline2_prove": "Prove",
+    "headline2_attest": "Attest",
+    "headline2_audit": "Audit",
+    "subheadline": "O proxy de segurança GenAI para bancos Tier-1. Processa PII em enclaves TEE, prova conformidade com BCB 538/2025 e LGPD criptograficamente, apaga o dado original. Sem retenção. Sem exposição. Sem negociação regulatória.",
+    "stats": [
+      {
+        "value": "0",
+        "label": "bytes persistidos em disco"
+      },
+      {
+        "value": "<520ms",
+        "label": "latência P95"
+      },
+      {
+        "value": "∞",
+        "label": "direito ao apagamento (LGPD Art. 18)"
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Pipeline de 5 Estágios",
+    "title": "REX Guard:",
+    "titleAccent": "Compliance como Física.",
+    "description": "Cada inferência GenAI passa por um pipeline criptograficamente verificável. Sem dado em disco. Sem confiança implícita. Sem superfície de ataque para exfiltração.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Interceptação via Reverse Proxy",
+        "description": "REX Guard atua como proxy mTLS entre seu cliente GenAI e o modelo. A Doutrina da Caixa Preta garante: jamais acessamos código-fonte ou lógica proprietária do cliente.",
+        "stats": {
+          "value": "0",
+          "label": "acesso ao código-fonte do cliente"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Processamento em Enclave TEE",
+        "description": "Dados sensíveis processados exclusivamente em RAM isolada dentro de enclaves AMD SEV-SNP. Nem a FoundLab, nem a GCP, nem nenhum hyperscaler acessa o dado em execução.",
+        "stats": {
+          "value": "0",
+          "label": "bytes em disco durante processamento"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Atestação Criptográfica (DEO)",
+        "description": "Cada operação gera um Data Evidence Object — hash SHA-256 carimbado no ledger WORM via VeritasChain. Prova matemática de conformidade sem o dado original.",
+        "stats": {
+          "value": "100%",
+          "label": "auditabilidade criptográfica"
+        }
+      },
+      {
+        "number": "04",
+        "title": "Apagamento Termodinâmico",
+        "description": "SIGKILL + Crypto-Shredding via UmbrellaKMS. Chaves destruídas no KMS, sessão expirada. Impossível recuperar o dado original — direito ao apagamento por design físico.",
+        "stats": {
+          "value": "∞",
+          "label": "direito ao apagamento LGPD Art. 18"
+        }
+      }
+    ]
+  },
+  "security": {
+    "title": "Sovereign",
+    "titleAccent": "by Design.",
+    "description": "REX Guard opera 100% dentro do seu projeto Google Cloud. Soberania de dados garantida por hardware — não por contrato. Fail-Closed: KMS ou ledger offline bloqueia a inferência.",
+    "certifications": [
+      "SOC 2 Type II",
+      "LGPD Compliant",
+      "NVIDIA NIM Certified",
+      "Google Cloud Partner"
+    ],
+    "features": [
+      {
+        "title": "Enclave AMD SEV-SNP",
+        "description": "Isolamento em silício via AMD Secure Encrypted Virtualization. Proteção criptográfica de memória que impede acesso mesmo do hyperscaler durante o processamento."
+      },
+      {
+        "title": "Identidades JIT Efêmeras",
+        "description": "Cada sessão REX Guard gera uma identidade de máquina com ciclo de vida limitado. Rotação de chaves a cada requisição via UmbrellaKMS (Fernet/AES). Zero confiança implícita."
+      },
+      {
+        "title": "VeritasChain WORM",
+        "description": "Ledger append-only no BigQuery com hash-chaining SHA-256. lock_hash = SHA256(index + ts + actor + action + artifact + prev_hash). Mathematically irrefutable."
+      },
+      {
+        "title": "BurnEngine Kill Switch",
+        "description": "APPROVE / FLAG_REVIEW / FREEZE_ASSETS / BURN_IMMEDIATE. OFAC/SANCTION/TERROR avaliados antes de qualquer scoring. Fail-Closed: KMS offline = bloqueio imediato de inferência."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Resultados Reais",
+    "titleAccent": " Em Produção.",
+    "subtitle": "Instituições que confiam no",
+    "companyLabel": "Ecossistema REX Guard",
+    "items": [
+      {
+        "quote": "O REX Guard reduziu nosso ciclo de compliance de 21 horas para 16 minutos. Escalamos IA generativa em produção com confiança regulatória total perante o BCB.",
+        "author": "Raissa Bolson",
+        "role": "Gestão de Risco",
+        "company": "Necton / BTG Pactual",
+        "metric": {
+          "value": "16min",
+          "label": "ciclo de compliance (era 21 horas)"
+        }
+      },
+      {
+        "quote": "R$110M em risco mitigado no piloto. O modelo CUD drawdown viabilizou o deploy sem adicionar linha orçamentária — reutilizamos compromissos GCP existentes.",
+        "author": "CTO",
+        "role": "Infraestrutura Cloud",
+        "company": "Elitte Capital",
+        "metric": {
+          "value": "R$110M",
+          "label": "risco mitigado no piloto"
+        }
+      },
+      {
+        "quote": "98.7% de melhoria no ciclo de compliance. A arquitetura Zero-Persistência eliminou a superfície de ataque que nos impedia de usar GenAI com dados reais de clientes.",
+        "author": "CISO",
+        "role": "Segurança da Informação",
+        "company": "Instituição Financeira Tier-1",
+        "metric": {
+          "value": "98.7%",
+          "label": "melhoria no ciclo de compliance"
+        }
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Deploy REX Guard",
+    "title": "Produção em",
+    "titleAccent": "4 a 8 Semanas.",
+    "plans": [
+      {
+        "name": "POC Guiado",
+        "priceLabel": "Sob consulta",
+        "description": "Validação do REX Guard em ambiente controlado com dados reais. 4 semanas para prova de conformidade BCB 538.",
+        "features": [
+          "Deploy no seu GCP isolado",
+          "Pipeline REX Guard completo",
+          "Relatório de conformidade BCB 538/2025",
+          "Suporte de arquitetura dedicado",
+          "Auditoria criptográfica inclusa"
+        ],
+        "cta": "Solicitar POC"
+      },
+      {
+        "name": "GCP Marketplace",
+        "priceLabel": "CUD Drawdown",
+        "description": "Cada R$ gasto no REX Guard abate R$ do seu compromisso ativo Google Cloud. Zero friction de procurement — vendor é a Google.",
+        "features": [
+          "Deploy Infra-as-Code no seu GCP",
+          "Procurement via Google (sem vendor novo)",
+          "BCB 538/2025 + LGPD + GDPR by design",
+          "SLA 99.99% garantido",
+          "Suporte Enterprise 24/7"
+        ],
+        "cta": "Proceder via GCP",
+        "highlight": true
+      },
+      {
+        "name": "On-Premise / Air-Gap",
+        "priceLabel": "Enterprise",
+        "description": "Cluster REX Guard dedicado no datacenter da instituição. Isolamento físico total, rack RTX para Guardian AI local, sem dependência de cloud pública.",
+        "features": [
+          "Hardware AMD SEV-SNP certificado",
+          "Rack RTX para Guardian AI on-premise",
+          "SLA de latência customizado",
+          "Residência de dados local estrita",
+          "Conformidade BACEN nível máximo"
+        ],
+        "cta": "Agendar Arquitetura"
+      }
+    ]
+  },
+  "cta": {
+    "tagline": "Don't Trust. Verify.",
+    "title": "REX Guard em Produção.",
+    "description": "Da POC ao deploy em 4 a 8 semanas via GCP Marketplace. BCB 538/2025 + LGPD por design — sem negociação regulatória, sem retenção de dados.",
+    "button": "Iniciar Handshake"
+  },
+  "footer": {
+    "tagline": "REX Guard — Runtime Execution Guard. Don't trust, verify.",
+    "links": {
+      "Produto": [
+        {"name": "REX Guard", "href": "#features"},
+        {"name": "Como Funciona", "href": "#how-it-works"},
+        {"name": "Infraestrutura", "href": "#infra"},
+        {"name": "Segurança", "href": "#security"}
+      ],
+      "Recursos": [
+        {"name": "Documentação Técnica", "href": "#"},
+        {"name": "GCP Marketplace", "href": "#pricing"},
+        {"name": "Whitepaper BCB 538", "href": "#"},
+        {"name": "Status", "href": "#"}
+      ],
+      "Empresa": [
+        {"name": "Sobre a FoundLab", "href": "#"},
+        {"name": "Contato", "href": "mailto:contact@foundlab.io"},
+        {"name": "Google Cloud Partner", "href": "#"}
+      ],
+      "Conformidade": [
+        {"name": "BCB 538/2025", "href": "#"},
+        {"name": "LGPD Art. 18", "href": "#"},
+        {"name": "SOC 2 / ISO 27001", "href": "#"},
+        {"name": "CMN 5.274/2025", "href": "#"}
+      ]
+    },
+    "social": [
+      {"name": "Twitter", "href": "#"},
+      {"name": "GitHub", "href": "#"},
+      {"name": "LinkedIn", "href": "#"}
+    ]
+  }
+}

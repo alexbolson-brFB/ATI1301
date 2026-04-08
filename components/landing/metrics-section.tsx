@@ -3,28 +3,28 @@
 import { useEffect, useState, useRef } from "react";
 
 const metrics = [
-  { 
-    value: 97, 
-    suffix: "%", 
+  {
+    value: 98.7,
+    suffix: "%",
     prefix: "",
-    label: "Redução em tempo de compliance",
-    sublabel: "de 16h para 21min (Necton/BTG)",
-    progress: 97,
+    label: "Melhoria no ciclo de compliance",
+    sublabel: "21h → 16min — Necton/BTG Pactual",
+    progress: 98.7,
   },
-  { 
-    value: 110, 
-    suffix: "M", 
+  {
+    value: 110,
+    suffix: "M",
     prefix: "R$",
-    label: "Risco mitigado",
-    sublabel: "piloto Elite Capital",
+    label: "Risco mitigado em piloto",
+    sublabel: "Elitte Capital — deploy REX Guard",
     progress: 85,
   },
-  { 
-    value: 94, 
-    suffix: "%", 
+  {
+    value: 94,
+    suffix: "%",
     prefix: "",
-    label: "Redução de erros",
-    sublabel: "em decisões de risco",
+    label: "Redução de erros em decisões de risco",
+    sublabel: "42% → 2.5% com Guardian AI",
     progress: 94,
   },
 ];
@@ -295,7 +295,7 @@ export function MetricsSection() {
             <div className="flex items-center gap-4 mb-6">
               <span className="flex items-center gap-2 px-3 py-1 bg-[#eca8d6]/10 text-[#eca8d6] text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-[#eca8d6] animate-pulse" />
-                LIVE
+                LIVE — REX Guard Production
               </span>
               <span className="text-sm font-mono text-muted-foreground">
                 {time ? `${time.toLocaleTimeString("en-GB")} UTC` : ""}
@@ -377,10 +377,10 @@ export function MetricsSection() {
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
           <span>NVIDIA Inception</span>
-          <span>Google Cloud Partner</span>
+          <span>Google Cloud SELECT Partner</span>
           <span>BDO Auditoria</span>
-          <span>SOC2</span>
-          <span className="text-foreground">ISO 27001</span>
+          <span>SOC 2</span>
+          <span className="text-foreground">BCB 538/2025 Compliant</span>
         </div>
       </div>
     </section>

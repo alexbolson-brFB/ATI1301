@@ -3,9 +3,9 @@
 import { useEffect, useState, useRef } from "react";
 
 const regions = [
-  { name: "Brasil (GRU)", nodes: 8, status: "ativo" },
-  { name: "América do Norte", nodes: 6, status: "ativo" },
-  { name: "Europa (GDPR)", nodes: 5, status: "ativo" },
+  { name: "Brasil (GRU) — Primary", nodes: 8, status: "ativo" },
+  { name: "América do Norte (us-east)", nodes: 6, status: "ativo" },
+  { name: "Europa (GDPR Zone)", nodes: 5, status: "ativo" },
   { name: "Ásia-Pacífico", nodes: 4, status: "ativo" },
 ];
 
@@ -44,24 +44,22 @@ export function InfrastructureSection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <span className="w-12 h-px bg-foreground/20" />
-            Infraestrutura Global
+            REX Guard — Stack GCP
           </span>
           
           <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
-            {/* Image globe — colonne gauche, pleine hauteur */}
+            {/* Globe image */}
             <div className={`w-48 lg:w-72 xl:w-80 shrink-0 transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <div className="relative animate-spin-slow" style={{ animationDuration: '20s' }}>
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
-                  alt="Global network sphere"
-                  className="w-full h-full object-contain object-center drop-shadow-[0_0_30px_rgba(236,168,214,0.3)]"
-                />
-              </div>
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
+                alt="Global network sphere"
+                className="w-full h-full object-contain object-center"
+              />
             </div>
 
-            {/* Titre + description empilés */}
+            {/* Title + description */}
             <div className="flex flex-col justify-center">
               <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -74,7 +72,7 @@ export function InfrastructureSection() {
               <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}>
-                Enclaves TEE em Cloud Run Gen 2 garantem que nem o hyperscaler acessa seus dados. Residência de dados respeitada por design, com aderência automática à LGPD, GDPR e CMN 5.274/2025.
+                REX Guard roda 100% dentro do seu projeto GCP. Enclaves AMD SEV-SNP no Cloud Run Gen2 garantem que nem a GCP acessa dados em processamento. Residência de dados, LGPD e BCB 538/2025 por design — não por promessa.
               </p>
             </div>
           </div>
@@ -146,11 +144,20 @@ export function InfrastructureSection() {
             <div className="relative z-10">
               <div className="flex items-baseline gap-2 mb-4">
                 <span className="text-8xl lg:text-[10rem] font-display leading-none">23</span>
-                <span className="text-2xl text-muted-foreground">regiões TEE</span>
+                <span className="text-2xl text-muted-foreground">enclaves TEE ativos</span>
               </div>
               <p className="text-muted-foreground max-w-md">
-                Enclaves AMD SEV-SNP distribuídos globalmente. Processamento efêmero em RAM com Hardware-Enforced Lineage.
+                Enclaves AMD SEV-SNP distribuídos globalmente via Cloud Run Gen2. REX Guard processa em RAM isolada — apaga com SIGKILL. Hardware-Enforced Data Lineage via VeritasChain.
               </p>
+
+              {/* Stack badges */}
+              <div className="flex flex-wrap gap-2 mt-6">
+                {["AMD SEV-SNP", "Cloud Run Gen2", "UmbrellaKMS", "VeritasChain WORM", "Guardian AI", "BurnEngine"].map((tech) => (
+                  <span key={tech} className="px-3 py-1 border border-foreground/10 text-xs font-mono text-muted-foreground">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -166,8 +173,9 @@ export function InfrastructureSection() {
             <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <span className="text-5xl lg:text-6xl font-display">&lt;50ms</span>
-              <span className="block text-sm text-muted-foreground mt-2">Latência global</span>
+              <span className="text-5xl lg:text-6xl font-display">&lt;520ms</span>
+              <span className="block text-sm text-muted-foreground mt-2">Latência P95</span>
+              <span className="block text-xs text-muted-foreground font-mono mt-1">Pipeline completo REX Guard</span>
             </div>
           </div>
         </div>
@@ -179,23 +187,22 @@ export function InfrastructureSection() {
           {regions.map((region, index) => (
             <div
               key={region.name}
-              className={`p-6 border transition-all duration-300 cursor-pointer group hover:scale-105 hover:shadow-[0_8px_24px_rgba(236,168,214,0.2)] ${
-                activeRegion === index 
-                  ? "border-foreground/30 bg-gradient-to-br from-foreground/[0.08] to-foreground/[0.02] shadow-[0_0_16px_rgba(236,168,214,0.3)]" 
-                  : "border-foreground/10 hover:border-foreground/20"
+              className={`p-6 border transition-all duration-300 cursor-default ${
+                activeRegion === index
+                  ? "border-foreground/30 bg-foreground/[0.04]"
+                  : "border-foreground/10"
               }`}
-              onClick={() => setActiveRegion(index)}
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className={`w-2 h-2 rounded-full transition-all ${
-                  activeRegion === index ? "bg-[#eca8d6] shadow-[0_0_8px_rgba(236,168,214,0.8)]" : "bg-foreground/20 group-hover:bg-foreground/40"
+                <span className={`w-2 h-2 rounded-full transition-colors ${
+                  activeRegion === index ? "bg-[#eca8d6]" : "bg-foreground/20"
                 }`} />
                 <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                   {region.status}
                 </span>
               </div>
-              <span className="font-medium block mb-1">{region.name}</span>
-              <span className="text-sm text-muted-foreground">{region.nodes} nós</span>
+              <span className="font-medium block mb-1 text-sm">{region.name}</span>
+              <span className="text-sm text-muted-foreground">{region.nodes} nós TEE</span>
             </div>
           ))}
         </div>

@@ -4,28 +4,28 @@
     "ecosystem": "Ecosystem",
     "infrastructure": "Infrastructure",
     "security": "Security",
-    "protocol": "Veritas Protocol"
+    "protocol": "REX Guard"
   },
   "hero": {
-    "eyebrow": "Auditable Trust Infrastructure",
+    "eyebrow": "REX Guard — Runtime Execution Guard",
     "headline1": "Don't Trust.",
     "headline2_verify": "Verify",
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "Store Nothing. Prove Everything. We engineer the Programmable Trust Layer for Tier-1 institutions, turning compliance into computational physics.",
+    "subheadline": "The GenAI security proxy for Tier-1 financial institutions. Processes sensitive data in AMD SEV-SNP enclaves, proves BCB 538/2025 + LGPD compliance cryptographically, destroys the original. No retention. No exposure. No regulatory negotiation.",
     "stats": [
       {
         "value": "0",
-        "label": "stored bytes"
+        "label": "bytes persisted to disk"
       },
       {
-        "value": "99.99%",
-        "label": "Uptime SLA"
+        "value": "<520ms",
+        "label": "P95 latency"
       },
       {
         "value": "∞",
-        "label": "Auditability"
+        "label": "right to erasure (LGPD Art. 18)"
       }
     ]
   },
