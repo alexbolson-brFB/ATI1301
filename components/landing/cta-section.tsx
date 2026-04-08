@@ -69,7 +69,7 @@ export function CtaSection() {
                 }`}>
                   <Button
                     size="lg"
-                    className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
+                    className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group shadow-lg hover:shadow-[0_8px_16px_rgba(0,0,0,0.3)] transition-all duration-300 hover:scale-105"
                   >
                     {t('button')}
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
@@ -77,7 +77,7 @@ export function CtaSection() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
+                    className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-105"
                   >
                     Whitepaper Técnico
                   </Button>

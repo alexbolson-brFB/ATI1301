@@ -1,12 +1,18 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 export function FooterSection() {
   const t = useTranslations("footer");
   const footerLinks = t.raw("links") as Record<string, { name: string; href: string }[]>;
   const socialLinks = t.raw("social") as { name: string; href: string }[];
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
   return (
     <footer className="relative bg-black">
@@ -54,17 +60,18 @@ export function FooterSection() {
             </div>
 
             {/* Link Columns */}
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
+            {Object.entries(footerLinks).map(([title, links], idx) => (
+              <div key={title} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100}ms` }}>
                 <h3 className="text-sm font-medium text-white mb-6">{title}</h3>
                 <ul className="space-y-4">
-                  {links.map((link) => (
-                    <li key={link.name}>
+                  {links.map((link, itemIdx) => (
+                    <li key={link.name} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100 + itemIdx * 40}ms` }}>
                       <a
                         href={link.href}
-                        className="text-sm text-white/40 hover:text-white transition-colors"
+                        className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
                       >
                         {link.name}
+                        <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300" />
                       </a>
                     </li>
                   ))}

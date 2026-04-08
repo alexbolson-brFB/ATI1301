@@ -153,18 +153,18 @@ export function SecuritySection() {
               return (
                 <div
                   key={index}
-                  className={`p-6 border transition-all duration-500 cursor-default hover:animate-glow-pulse ${
+                  className={`p-6 border transition-all duration-500 cursor-default hover:animate-glow-pulse hover:scale-105 ${
                     activeFeature === index 
-                      ? "border-foreground/30 bg-foreground/[0.04]" 
-                      : "border-foreground/10"
+                      ? "border-foreground/30 bg-foreground/[0.04] shadow-[0_8px_24px_rgba(0,0,0,0.2)]" 
+                      : "border-foreground/10 hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)]"
                   } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}
                   style={{ transitionDelay: `${index * 80}ms` }}
                   onClick={() => setActiveFeature(index)}
                   onMouseEnter={() => setActiveFeature(index)}
                 >
                   <div className="flex items-start gap-4">
-                    <div className={`shrink-0 w-10 h-10 flex items-center justify-center border transition-colors ${
-                      activeFeature === index ? "border-foreground/40 bg-foreground text-background" : "border-foreground/10 text-foreground"
+                    <div className={`shrink-0 w-10 h-10 flex items-center justify-center border transition-all duration-500 ${
+                      activeFeature === index ? "border-foreground/40 bg-foreground text-background scale-110" : "border-foreground/10 text-foreground"
                     }`}>
                       <Icon className="w-5 h-5" />
                     </div>

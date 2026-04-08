@@ -169,13 +169,14 @@ export function TestimonialsSection() {
                   <button
                     key={t.company}
                     onClick={() => goTo(idx)}
-                    className={`px-4 py-2 text-sm border transition-all ${
+                    className={`px-4 py-2 text-sm border transition-all duration-300 hover:scale-105 relative group ${
                       idx === activeIndex
-                        ? "border-background/40 text-background"
-                        : "border-background/10 text-background/40 hover:border-background/30"
+                        ? "border-background/40 text-background shadow-[0_0_12px_rgba(0,0,0,0.2)]"
+                        : "border-background/10 text-background/40 hover:border-background/30 hover:shadow-[0_0_8px_rgba(0,0,0,0.15)]"
                     }`}
                   >
                     {t.company}
+                    <span className="absolute bottom-0 left-0 w-0 h-px bg-background/50 group-hover:w-full transition-all duration-300" />
                   </button>
                 ))}
               </div>
