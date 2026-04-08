@@ -62,17 +62,17 @@ export function PricingSection() {
             {plans.map((plan, index) => (
               <div
                 key={plan.name}
-                className={`relative bg-background border transition-all duration-700 hover:animate-glow-pulse ${
+                className={`relative bg-background border transition-all duration-700 group ${
                   plan.highlight 
-                    ? "border-foreground lg:-mx-2 lg:z-10 lg:scale-105" 
-                    : "border-foreground/10 lg:first:-mr-2 lg:last:-ml-2"
+                    ? "border-foreground lg:-mx-2 lg:z-10 lg:scale-110 hover:shadow-[0_20px_60px_rgba(236,168,214,0.3)]" 
+                    : "border-foreground/10 lg:first:-mr-2 lg:last:-ml-2 hover:border-foreground/40 hover:bg-foreground/[0.03] hover:scale-105"
                 } ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Popular badge */}
                 {plan.highlight && (
                   <div className="absolute -top-4 left-8 right-8 flex justify-center">
-                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-foreground text-background text-xs font-mono uppercase tracking-widest">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-foreground text-background text-xs font-mono uppercase tracking-widest shadow-[0_8px_24px_rgba(236,168,214,0.4)]">
                       <Zap className="w-3 h-3" />
                       Recomendado
                     </span>
@@ -111,14 +111,14 @@ export function PricingSection() {
 
                   {/* CTA */}
                   <button
-                    className={`w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group ${
+                    className={`w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group/btn ${
                       plan.highlight
-                        ? "bg-foreground text-background hover:bg-foreground/90"
-                        : "border border-foreground/20 text-foreground hover:border-foreground hover:bg-foreground/5"
+                        ? "bg-foreground text-background hover:bg-foreground/90 hover:shadow-[0_12px_36px_rgba(0,0,0,0.3)]"
+                        : "border border-foreground/20 text-foreground hover:border-foreground/60 hover:bg-foreground/[0.08] hover:shadow-[0_8px_20px_rgba(236,168,214,0.15)]"
                     }`}
                   >
                     {plan.cta}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                   </button>
                 </div>
               </div>

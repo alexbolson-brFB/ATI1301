@@ -52,11 +52,13 @@ export function InfrastructureSection() {
             <div className={`w-48 lg:w-72 xl:w-80 shrink-0 transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
-                alt="Global network sphere"
-                className="w-full h-full object-contain object-center"
-              />
+              <div className="relative animate-spin-slow" style={{ animationDuration: '20s' }}>
+                <img
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
+                  alt="Global network sphere"
+                  className="w-full h-full object-contain object-center drop-shadow-[0_0_30px_rgba(236,168,214,0.3)]"
+                />
+              </div>
             </div>
 
             {/* Titre + description empilés */}
@@ -131,11 +133,11 @@ export function InfrastructureSection() {
               {[...Array(20)].map((_, i) => (
                 <div
                   key={i}
-                  className="absolute w-1.5 h-1.5 rounded-full bg-[#eca8d6]"
+                  className="absolute w-1.5 h-1.5 rounded-full bg-[#eca8d6] shadow-[0_0_8px_rgba(236,168,214,0.6)]"
                   style={{
                     left: `${10 + (i % 5) * 20}%`,
                     top: `${10 + Math.floor(i / 5) * 25}%`,
-                    animation: `pulse 2s ease-in-out ${i * 0.1}s infinite`,
+                    animation: `pulse 2s ease-in-out ${i * 0.1}s infinite, glow-pulse 3s ease-in-out ${i * 0.15}s infinite`,
                   }}
                 />
               ))}
@@ -177,15 +179,16 @@ export function InfrastructureSection() {
           {regions.map((region, index) => (
             <div
               key={region.name}
-              className={`p-6 border transition-all duration-300 cursor-default ${
+              className={`p-6 border transition-all duration-300 cursor-pointer group hover:scale-105 hover:shadow-[0_8px_24px_rgba(236,168,214,0.2)] ${
                 activeRegion === index 
-                  ? "border-foreground/30 bg-foreground/[0.04]" 
-                  : "border-foreground/10"
+                  ? "border-foreground/30 bg-gradient-to-br from-foreground/[0.08] to-foreground/[0.02] shadow-[0_0_16px_rgba(236,168,214,0.3)]" 
+                  : "border-foreground/10 hover:border-foreground/20"
               }`}
+              onClick={() => setActiveRegion(index)}
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className={`w-2 h-2 rounded-full transition-colors ${
-                  activeRegion === index ? "bg-[#eca8d6]" : "bg-foreground/20"
+                <span className={`w-2 h-2 rounded-full transition-all ${
+                  activeRegion === index ? "bg-[#eca8d6] shadow-[0_0_8px_rgba(236,168,214,0.8)]" : "bg-foreground/20 group-hover:bg-foreground/40"
                 }`} />
                 <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                   {region.status}

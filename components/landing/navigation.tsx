@@ -18,6 +18,7 @@ export function Navigation() {
   const t = useTranslations("nav");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +26,30 @@ export function Navigation() {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Track active section via IntersectionObserver
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.3,
+      rootMargin: '0px 0px -50% 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    }, observerOptions);
+
+    navLinksHrefs.forEach((link) => {
+      const sectionId = link.href.slice(1);
+      const element = document.getElementById(sectionId);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -59,10 +84,16 @@ export function Navigation() {
               <a
                 key={link.key}
                 href={link.href}
-                className={`text-sm transition-colors duration-300 relative group ${isScrolled ? "text-foreground/70 hover:text-foreground" : "text-white/70 hover:text-white"}`}
+                className={`text-sm transition-colors duration-300 relative group ${isScrolled ? "text-foreground/70 hover:text-foreground" : "text-white/70 hover:text-white"} ${
+                  activeSection === link.href.slice(1) ? (isScrolled ? "text-foreground" : "text-white font-medium") : ""
+                }`}
               >
                 {t(link.key)}
-                <span className={`absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full ${isScrolled ? "bg-foreground" : "bg-white"}`} />
+                <span className={`absolute -bottom-1 left-0 h-px transition-all duration-300 ${
+                  activeSection === link.href.slice(1) 
+                    ? `w-full ${isScrolled ? "bg-foreground" : "bg-white"}` 
+                    : `w-0 group-hover:w-full ${isScrolled ? "bg-foreground" : "bg-white"}`
+                }`} />
               </a>
             ))}
           </div>
