@@ -140,16 +140,16 @@ export function HeroSection() {
         />
       </div>
       
-      {/* Background image with breathing animation */}
-      <div className="absolute inset-0 z-0 animate-breathe-zoom">
+      {/* Background image WITHOUT breathing - just parallax overlay */}
+      <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1550751827-4bd582f23197?w=1920&q=80"
-          alt="Silicon wafers and circuitry"
-          className="w-full h-full object-cover object-center opacity-90"
+          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80"
+          alt="Digital waves"
+          className="w-full h-full object-cover object-center opacity-60"
         />
-        {/* Subtle overlay to ensure text readability on the left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
+        {/* Subtle overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
       </div>
 
       {/* Subtle grid lines */}
@@ -180,9 +180,9 @@ export function HeroSection() {
       
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
         <div className="lg:max-w-[60%]">
-        {/* Eyebrow with parallax */}
+        {/* Eyebrow - removed heavy parallax */}
         <div 
-          className={`mb-8 transition-all duration-700 animate-parallax ${
+          className={`mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -192,8 +192,8 @@ export function HeroSection() {
           </span>
         </div>
         
-        {/* Main headline with parallax */}
-        <div className="mb-8 animate-parallax" style={{ animationDelay: "0.2s" }}>
+        {/* Main headline */}
+        <div className="mb-8">
           <h1 
             className={`text-left text-[clamp(2.5rem,7vw,7.5rem)] font-display leading-[0.92] tracking-tight text-white transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -208,8 +208,8 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Subheadline with parallax */}
-        <div className="animate-parallax" style={{ animationDelay: "0.4s" }}>
+        {/* Subheadline */}
+        <div>
           <p 
             className={`text-lg lg:text-xl text-white/60 leading-relaxed max-w-lg transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -221,12 +221,11 @@ export function HeroSection() {
         </div>
       </div>
       
-      {/* Stats — 3 metrics static, no auto-scroll with parallax */}
+      {/* Stats — 3 metrics static */}
       <div 
-        className={`absolute bottom-12 left-0 right-0 px-6 lg:px-12 animate-parallax transition-all duration-700 delay-500 ${
+        className={`absolute bottom-12 left-0 right-0 px-6 lg:px-12 transition-all duration-700 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
-        style={{ animationDelay: "0.6s" }}
       >
         <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
           {(t.raw('stats') as any[]).map((stat, i) => (

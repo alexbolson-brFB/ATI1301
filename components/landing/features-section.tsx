@@ -107,7 +107,9 @@ export function FeaturesSection() {
   const features = t.raw("items") as { number: string; title: string; description: string; stats: { value: string; label: string } }[];
   const [isVisible, setIsVisible] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
+  const [tiltStates, setTiltStates] = useState<{ x: number; y: number }[]>(features.map(() => ({ x: 0, y: 0 })));
   const sectionRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -120,6 +122,34 @@ export function FeaturesSection() {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>, index: number) => {
+    const card = cardsRef.current[index];
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const rotateX = ((y - centerY) / centerY) * 8;
+    const rotateY = ((centerX - x) / centerX) * 8;
+
+    setTiltStates((prev) => {
+      const newStates = [...prev];
+      newStates[index] = { x: rotateX, y: rotateY };
+      return newStates;
+    });
+  };
+
+  const handleCardMouseLeave = (index: number) => {
+    setTiltStates((prev) => {
+      const newStates = [...prev];
+      newStates[index] = { x: 0, y: 0 };
+      return newStates;
+    });
+  };
 
   return (
     <section
@@ -158,39 +188,54 @@ export function FeaturesSection() {
 
         {/* Bento Grid Layout - 4 pilares */}
         <div className="grid lg:grid-cols-2 gap-4 lg:gap-6">
-          {features.map((feature, index) => (
-            <div 
-              key={feature.number}
-              className={`relative bg-black border border-foreground/10 p-8 lg:p-10 overflow-hidden group transition-all duration-700 hover:border-foreground/30 hover:animate-glow-pulse ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-              onMouseEnter={() => setActiveFeature(index)}
-            >
-              {/* Subtle particle effect on first card */}
-              {index === 0 && <ParticleVisualization />}
-              
-              <div className="relative z-10">
-                <div className="flex items-center gap-4 mb-6">
-                  <span className="font-mono text-sm text-[#eca8d6]">{feature.number}</span>
-                  <div className="flex-1 h-px bg-foreground/10" />
+          {features.map((feature, index) => {
+            const tilt = tiltStates[index] || { x: 0, y: 0 };
+            return (
+              <div 
+                key={feature.number}
+                ref={(el) => { cardsRef.current[index] = el; }}
+                className={`relative bg-black border border-foreground/10 p-8 lg:p-10 overflow-hidden group transition-all duration-700 cursor-pointer card-3d ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+                } hover:border-foreground/30`}
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                  transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateZ(30px)`,
+                  transformStyle: "preserve-3d" as any,
+                }}
+                onMouseMove={(e) => handleCardMouseMove(e, index)}
+                onMouseLeave={() => handleCardMouseLeave(index)}
+                onMouseEnter={() => setActiveFeature(index)}
+              >
+                {/* Subtle particle effect on first card */}
+                {index === 0 && <ParticleVisualization />}
+                
+                {/* Enhanced glow background */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#eca8d6]/10 via-transparent to-transparent" />
                 </div>
-                
-                <h3 className="text-2xl lg:text-3xl font-display mb-4 group-hover:translate-x-1 transition-transform duration-500">
-                  {feature.title}
-                </h3>
-                
-                <p className="text-muted-foreground leading-relaxed mb-8 min-h-[80px]">
-                  {feature.description}
-                </p>
-                
-                <div className="pt-6 border-t border-foreground/10">
-                  <span className="text-4xl lg:text-5xl font-display text-[#eca8d6]">{feature.stats.value}</span>
-                  <span className="block text-xs text-muted-foreground font-mono mt-2 uppercase tracking-wider">{feature.stats.label}</span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="font-mono text-sm text-[#eca8d6]">{feature.number}</span>
+                    <div className="flex-1 h-px bg-foreground/10 group-hover:bg-[#eca8d6]/30 transition-colors duration-300" />
+                  </div>
+                  
+                  <h3 className="text-2xl lg:text-3xl font-display mb-4 group-hover:translate-x-1 transition-transform duration-500">
+                    {feature.title}
+                  </h3>
+                  
+                  <p className="text-muted-foreground leading-relaxed mb-8 min-h-[80px]">
+                    {feature.description}
+                  </p>
+                  
+                  <div className="pt-6 border-t border-foreground/10 group-hover:border-[#eca8d6]/30 transition-colors duration-300">
+                    <span className="text-4xl lg:text-5xl font-display text-[#eca8d6]">{feature.stats.value}</span>
+                    <span className="block text-xs text-muted-foreground font-mono mt-2 uppercase tracking-wider">{feature.stats.label}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

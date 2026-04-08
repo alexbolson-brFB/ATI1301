@@ -46,18 +46,47 @@ const session = await ati.ingest({
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [revealedSteps, setRevealedSteps] = useState<boolean[]>([false, false, false]);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const stepsContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          // Stagger reveal of steps
+          const timers = steps.map((_, i) =>
+            setTimeout(() => {
+              setRevealedSteps((prev) => {
+                const newState = [...prev];
+                newState[i] = true;
+                return newState;
+              });
+            }, prefersReducedMotion ? 0 : i * 150)
+          );
+          return () => timers.forEach(clearTimeout);
+        }
       },
       { threshold: 0.1 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
+    
+    // Check for prefers-reduced-motion
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    
+    const handleChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+    
+    mediaQuery.addEventListener("change", handleChange);
+    return () => {
+      observer.disconnect();
+      mediaQuery.removeEventListener("change", handleChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -111,35 +140,60 @@ export function HowItWorksSection() {
           </div>
         </div>
 
-        {/* Horizontal Steps Layout */}
-        <div className="grid lg:grid-cols-3 gap-4">
+        {/* Horizontal Steps Layout with Timeline */}
+        <div className="grid lg:grid-cols-3 gap-4 relative">
+          {/* Connecting lines - only show if not reduced motion */}
+          {!prefersReducedMotion && (
+            <svg className="absolute top-0 left-0 w-full h-16 pointer-events-none hidden lg:block" style={{ height: '120px' }}>
+              <line x1="16.66%" y1="60" x2="50%" y2="60" stroke="rgba(236,168,214,0.2)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <line x1="50%" y1="60" x2="83.33%" y2="60" stroke="rgba(236,168,214,0.2)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              {/* Animated connector */}
+              {isVisible && (
+                <>
+                  <line x1="16.66%" y1="60" x2="50%" y2="60" stroke="rgba(236,168,214,0.6)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeDasharray="1000" className="animate-stroke-draw" style={{ animationDelay: '0.3s' }} />
+                  <line x1="50%" y1="60" x2="83.33%" y2="60" stroke="rgba(236,168,214,0.6)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeDasharray="1000" className="animate-stroke-draw" style={{ animationDelay: '0.9s' }} />
+                </>
+              )}
+            </svg>
+          )}
+
           {steps.map((step, index) => (
             <button
               key={step.number}
               type="button"
               onClick={() => setActiveStep(index)}
               className={`relative text-left p-8 lg:p-12 border transition-all duration-500 ${
+                revealedSteps[index] ? "animate-step-slide-in-up" : "opacity-0"
+              } ${
                 activeStep === index 
-                  ? "bg-[#000000] border-white/60" 
+                  ? "bg-[#000000] border-[#eca8d6]/60 shadow-[0_0_30px_rgba(236,168,214,0.15)]" 
                   : "bg-[#000000] border-white/25 hover:border-white/50"
               }`}
+              style={{ animationDelay: `${index * 150}ms` }}
             >
-              {/* Step number with animated line */}
+              {/* Step number with pulse ring and animated line */}
               <div className="flex items-center gap-4 mb-8">
-                <span className={`text-4xl font-display transition-colors duration-300 ${
-                  activeStep === index ? "text-[#eca8d6]" : "text-white/20"
-                }`}>
-                  {step.number}
-                </span>
+                <div className="relative">
+                  {!prefersReducedMotion && activeStep === index && (
+                    <div className="absolute inset-0 animate-pulse-ring rounded-full" style={{ width: '56px', height: '56px' }} />
+                  )}
+                  <span className={`text-4xl font-display transition-colors duration-300 relative ${
+                    activeStep === index ? "text-[#eca8d6]" : "text-white/20"
+                  }`}>
+                    {step.number}
+                  </span>
+                </div>
                 <div className="flex-1 h-px bg-white/10 overflow-hidden">
                   {activeStep === index && (
-                    <div className="h-full bg-[#eca8d6]/50 animate-progress" />
+                    <div className="h-full bg-[#eca8d6]/50 animate-expand-width" />
                   )}
                 </div>
               </div>
 
               {/* Title */}
-              <h3 className="text-3xl lg:text-4xl font-display mb-2">
+              <h3 className={`text-3xl lg:text-4xl font-display mb-2 transition-all duration-300 ${
+                activeStep === index ? "translate-x-1" : ""
+              }`}>
                 {step.title}
               </h3>
               <span className="text-xl text-white/40 font-display block mb-6">
@@ -147,14 +201,14 @@ export function HowItWorksSection() {
               </span>
 
               {/* Description */}
-              <p className={`text-white/60 leading-relaxed transition-opacity duration-300 ${
+              <p className={`text-white/60 leading-relaxed transition-all duration-300 ${
                 activeStep === index ? "opacity-100" : "opacity-60"
               }`}>
                 {step.description}
               </p>
 
-              {/* Active indicator */}
-              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-[#eca8d6] transition-transform duration-500 origin-left ${
+              {/* Active indicator bottom bar */}
+              <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#eca8d6] to-transparent transition-all duration-500 origin-left ${
                 activeStep === index ? "scale-x-100" : "scale-x-0"
               }`} />
             </button>

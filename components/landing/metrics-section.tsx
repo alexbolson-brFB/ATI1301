@@ -9,6 +9,7 @@ const metrics = [
     prefix: "",
     label: "Redução em tempo de compliance",
     sublabel: "de 16h para 21min (Necton/BTG)",
+    progress: 97,
   },
   { 
     value: 110, 
@@ -16,6 +17,7 @@ const metrics = [
     prefix: "R$",
     label: "Risco mitigado",
     sublabel: "piloto Elite Capital",
+    progress: 85,
   },
   { 
     value: 94, 
@@ -23,6 +25,7 @@ const metrics = [
     prefix: "",
     label: "Redução de erros",
     sublabel: "em decisões de risco",
+    progress: 94,
   },
 ];
 
@@ -74,6 +77,42 @@ function AnimatedNumber({ end, suffix = "", prefix = "" }: { end: number; suffix
         ))}
       </span>
       <span className="text-muted-foreground">{suffix}</span>
+    </div>
+  );
+}
+
+function ProgressBar({ value = 0, isVisible = false }: { value: number; isVisible?: boolean }) {
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [hasAnimated]);
+
+  return (
+    <div ref={ref} className="w-full mb-4">
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-xs font-mono text-muted-foreground">Progress</span>
+        <span className="text-xs font-mono text-[#eca8d6]">{value}%</span>
+      </div>
+      <div className="w-full h-2 bg-foreground/10 rounded-full overflow-hidden backdrop-blur-sm border border-foreground/5">
+        <div
+          className="h-full bg-gradient-to-r from-[#eca8d6] to-[#eca8d6]/60 rounded-full"
+          style={{
+            width: `${hasAnimated ? value : 0}%`,
+            animation: hasAnimated ? `progressFill 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards` : 'none',
+          }}
+        />
+      </div>
     </div>
   );
 }
@@ -294,6 +333,7 @@ export function MetricsSection() {
             <div className="text-4xl md:text-5xl lg:text-6xl font-display tracking-tight mb-4 whitespace-nowrap overflow-hidden">
               <AnimatedNumber end={metrics[0].value} suffix={metrics[0].suffix} prefix={metrics[0].prefix} />
             </div>
+            <ProgressBar value={metrics[0].progress} isVisible={isVisible} />
             <div className="mb-6">
               <DotGraph color="white" height={36} freq1={0.28} freq2={0.09} freqT={0.5} speed={0.018} baseline={0.35} amplitude={0.55} />
             </div>
@@ -313,6 +353,7 @@ export function MetricsSection() {
               <div className="w-full">
                 <div className="text-sm text-muted-foreground font-mono mb-2">{metric.sublabel}</div>
                 <div className="text-base text-foreground mb-3">{metric.label}</div>
+                <ProgressBar value={metric.progress} isVisible={isVisible} />
                 <DotGraph
                   color={index === 0 ? "green" : "white"}
                   height={24}
