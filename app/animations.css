@@ -507,3 +507,35 @@
 .animate-blur-reveal {
   animation: blurReveal 0.8s ease-out forwards;
 }
+
+/* Hero Light Effects */
+@keyframes scan {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-scan {
+  animation: scan 3s ease-in-out infinite;
+}
+
+.animate-fadeInOut {
+  animation: fadeInOut 4s ease-in-out infinite;
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}

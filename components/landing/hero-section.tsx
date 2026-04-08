@@ -5,119 +5,31 @@ import { useTranslations } from 'next-intl';
 
 const words = ["Verify", "Prove", "Attest", "Audit"];
 
-// Animated particles background
-function ParticlesBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef(0);
-  const particlesRef = useRef<Array<{ x: number; y: number; vx: number; vy: number; size: number; life: number }>>([]);
-  const timeRef = useRef(0);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const particles = particlesRef.current;
-    for (let i = 0; i < 80; i++) {
-      particles.push({
-        x: Math.random() * canvas.offsetWidth,
-        y: Math.random() * canvas.offsetHeight,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        size: Math.random() * 1.5 + 0.5,
-        life: Math.random() * 0.8 + 0.2,
-      });
-    }
-
-    const render = () => {
-      const rect = canvas.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw grid lines
-      ctx.strokeStyle = "rgba(236, 168, 214, 0.05)";
-      ctx.lineWidth = 0.5;
-      for (let x = 0; x < width; x += 80) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
-      }
-      for (let y = 0; y < height; y += 80) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
-      }
-
-      // Update and draw particles
-      particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life *= 0.995;
-
-        // Wrap around
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        const pulse = Math.sin(timeRef.current * 0.03 + i) * 0.5 + 0.5;
-        const alpha = (0.3 + pulse * 0.4) * p.life;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size + pulse * 0.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(236, 168, 214, ${alpha})`;
-        ctx.fill();
-
-        // Draw connecting lines to nearby particles
-        for (let j = i + 1; j < Math.min(i + 4, particles.length); j++) {
-          const p2 = particles[j];
-          const dx = p2.x - p.x;
-          const dy = p2.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.strokeStyle = `rgba(236, 168, 214, ${(0.1 - dist / 1500) * p.life})`;
-            ctx.lineWidth = 0.5;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-      });
-
-      timeRef.current += 1;
-      frameRef.current = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(frameRef.current);
-    };
-  }, []);
-
+// Animated light overlay effect
+function AnimatedLightOverlay() {
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 pointer-events-none"
-      style={{ width: "100%", height: "100%" }}
-    />
+    <div className="absolute inset-0 overflow-hidden">
+      {/* Animated scanlines */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/5 to-white/0 animate-scan pointer-events-none" />
+
+      {/* Animated neon glow left - pulsing */}
+      <div className="absolute -left-1/4 top-1/3 w-2/3 h-96 bg-gradient-to-r from-[#eca8d6]/40 via-[#eca8d6]/20 to-transparent blur-3xl animate-pulse" style={{ animationDuration: '3s' }} />
+
+      {/* Animated neon glow right - pulsing offset */}
+      <div className="absolute -right-1/4 bottom-1/4 w-2/3 h-96 bg-gradient-to-l from-[#eca8d6]/30 via-transparent to-transparent blur-3xl opacity-60" style={{ animation: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) 1.5s infinite' }} />
+
+      {/* Edge light rays - diagonal */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#eca8d6]/20 via-transparent to-transparent opacity-0 animate-fadeInOut" />
+
+      {/* Center glow accent */}
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] blur-3xl pointer-events-none" 
+        style={{
+          background: 'radial-gradient(circle, rgba(236,168,214,0.3) 0%, rgba(236,168,214,0.1) 40%, transparent 100%)',
+          animation: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+        }}
+      />
+    </div>
   );
 }
 
@@ -246,18 +158,17 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
-      {/* Particles background */}
-      <ParticlesBackground />
+      {/* Animated light overlay */}
+      <AnimatedLightOverlay />
       
-      {/* Subtle overlay for text readability */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
+      {/* Dynamic gradient backdrop */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black via-black/80 to-black/60" />
       
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        <div className="lg:max-w-[60%]">
+        <div className="lg:max-w-[65%]">
         {/* Eyebrow - removed heavy parallax */}
         <div 
-          className={`mb-8 transition-all duration-700 ${
+          className={`mb-6 lg:mb-10 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -267,26 +178,24 @@ export function HeroSection() {
           </span>
         </div>
         
-        {/* Main headline */}
-        <div className="mb-8">
+        {/* Main headline - BIGGER, BOLDER */}
+        <div className="mb-10 lg:mb-12">
           <h1 
-            className={`text-left text-[clamp(2.5rem,7vw,7.5rem)] font-display leading-[0.92] tracking-tight text-white transition-all duration-1000 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            className={`text-left text-[clamp(3rem,9vw,8.5rem)] font-display leading-[0.88] tracking-tighter text-white transition-all duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
             <span className="block">{t('headline1')}</span>
-            <span className="block">
-              <span className="relative inline-block">
-                <BlurWord word={words[wordIndex]} trigger={wordIndex} />
-              </span>
+            <span className="block relative">
+              <BlurWord word={words[wordIndex]} trigger={wordIndex} />
             </span>
           </h1>
         </div>
 
-        {/* Subheadline */}
+        {/* Subheadline - LARGER */}
         <div>
           <p 
-            className={`text-lg lg:text-xl text-white/60 leading-relaxed max-w-lg transition-all duration-1000 delay-200 ${
+            className={`text-xl lg:text-2xl text-white/70 leading-relaxed max-w-xl transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
