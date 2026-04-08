@@ -16,7 +16,7 @@ function AnimatedLightOverlay() {
       <div className="absolute -left-1/4 top-1/3 w-2/3 h-96 bg-gradient-to-r from-[#eca8d6]/40 via-[#eca8d6]/20 to-transparent blur-3xl animate-pulse" style={{ animationDuration: '3s' }} />
 
       {/* Animated neon glow right - pulsing offset */}
-      <div className="absolute -right-1/4 bottom-1/4 w-2/3 h-96 bg-gradient-to-l from-[#eca8d6]/30 via-transparent to-transparent blur-3xl opacity-60" style={{ animation: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) 1.5s infinite' }} />
+      <div className="absolute -right-1/4 bottom-1/4 w-2/3 h-96 bg-gradient-to-l from-[#eca8d6]/30 via-transparent to-transparent blur-3xl animate-pulse" style={{ animationDuration: '3s', animationDelay: '1.5s' }} />
 
       {/* Edge light rays - diagonal */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#eca8d6]/20 via-transparent to-transparent opacity-0 animate-fadeInOut" />

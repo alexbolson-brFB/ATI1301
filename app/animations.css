@@ -516,6 +516,7 @@
   }
   50% {
     opacity: 0.5;
+    transform: translateY(8px);
   }
 }
 
@@ -524,7 +525,7 @@
     opacity: 0;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.6;
   }
 }
 
