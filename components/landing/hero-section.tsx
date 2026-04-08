@@ -5,6 +5,122 @@ import { useTranslations } from 'next-intl';
 
 const words = ["Verify", "Prove", "Attest", "Audit"];
 
+// Animated particles background
+function ParticlesBackground() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const frameRef = useRef(0);
+  const particlesRef = useRef<Array<{ x: number; y: number; vx: number; vy: number; size: number; life: number }>>([]);
+  const timeRef = useRef(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const particles = particlesRef.current;
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.offsetWidth,
+        y: Math.random() * canvas.offsetHeight,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        size: Math.random() * 1.5 + 0.5,
+        life: Math.random() * 0.8 + 0.2,
+      });
+    }
+
+    const render = () => {
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw grid lines
+      ctx.strokeStyle = "rgba(236, 168, 214, 0.05)";
+      ctx.lineWidth = 0.5;
+      for (let x = 0; x < width; x += 80) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Update and draw particles
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life *= 0.995;
+
+        // Wrap around
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        const pulse = Math.sin(timeRef.current * 0.03 + i) * 0.5 + 0.5;
+        const alpha = (0.3 + pulse * 0.4) * p.life;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size + pulse * 0.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(236, 168, 214, ${alpha})`;
+        ctx.fill();
+
+        // Draw connecting lines to nearby particles
+        for (let j = i + 1; j < Math.min(i + 4, particles.length); j++) {
+          const p2 = particles[j];
+          const dx = p2.x - p.x;
+          const dy = p2.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.strokeStyle = `rgba(236, 168, 214, ${(0.1 - dist / 1500) * p.life})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      });
+
+      timeRef.current += 1;
+      frameRef.current = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(frameRef.current);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 pointer-events-none"
+      style={{ width: "100%", height: "100%" }}
+    />
+  );
+}
+
 function BlurWord({ word, trigger }: { word: string; trigger: number }) {
   const letters = word.split("");
   const STAGGER = 45;      // ms between each letter
@@ -130,53 +246,12 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 z-0 opacity-30">
-        <div className="absolute inset-0 animate-gradient"
-          style={{
-            background: "linear-gradient(-45deg, #236, #15a, #3d5a80, #236)",
-            backgroundSize: "200% 200%",
-          }}
-        />
-      </div>
+      {/* Particles background */}
+      <ParticlesBackground />
       
-      {/* Background image WITHOUT breathing - just parallax overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80"
-          alt="Digital waves"
-          className="w-full h-full object-cover object-center opacity-60"
-        />
-        {/* Subtle overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
-      </div>
-
-      {/* Subtle grid lines */}
-      <div className="absolute inset-0 z-[2] overflow-hidden pointer-events-none opacity-20">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={`h-${i}`}
-            className="absolute h-px bg-white/10"
-            style={{
-              top: `${12.5 * (i + 1)}%`,
-              left: 0,
-              right: 0,
-            }}
-          />
-        ))}
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={`v-${i}`}
-            className="absolute w-px bg-white/10"
-            style={{
-              left: `${8.33 * (i + 1)}%`,
-              top: 0,
-              bottom: 0,
-            }}
-          />
-        ))}
-      </div>
+      {/* Subtle overlay for text readability */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
       
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
         <div className="lg:max-w-[60%]">
