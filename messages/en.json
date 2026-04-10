@@ -7,13 +7,13 @@
     "protocol": "REX Guard"
   },
   "hero": {
-    "eyebrow": "REX Guard — Runtime Execution Guard",
-    "headline1": "Don't Trust.",
-    "headline2_verify": "Verify",
-    "headline2_prove": "Prove",
-    "headline2_attest": "Attest",
-    "headline2_audit": "Audit",
-    "subheadline": "Auditable security and proven compliance. Process sensitive data with cryptographic guarantees, without persistent storage. Zero exposure, total auditability.",
+    "eyebrow": "Cryptographic Compliance",
+    "headline1": "Your sensitive data,",
+    "headline2_verify": "verified.",
+    "headline2_prove": "proven.",
+    "headline2_attest": "attested.",
+    "headline2_audit": "auditable.",
+    "subheadline": "Process confidential information with mathematical proof. No persistent storage. Always auditable. Compliance isn't a legal checkbox—it's a cryptographic guarantee.",
     "stats": [
       {
         "value": "0",

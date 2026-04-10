@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useTranslations } from 'next-intl';
 
-const words = ["Verify", "Prove", "Attest", "Audit"];
+// Words will be loaded from translations dynamically
 
 // Subtle accent gradient
 function AccentGradient() {
@@ -124,6 +124,7 @@ export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   const t = useTranslations("hero");
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const words = [
     t("headline2_verify"),
@@ -137,10 +138,20 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    // Clear existing interval before creating new one
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+
+    intervalRef.current = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % words.length);
     }, 2500);
-    return () => clearInterval(interval);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
   }, [words.length]);
 
   return (
