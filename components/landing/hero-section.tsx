@@ -151,24 +151,24 @@ export function HeroSection() {
       {/* Simple backdrop */}
       <div className="absolute inset-0 z-0 bg-black" />
       
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
-        <div className="lg:max-w-[60%]">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-24">
+        <div className="lg:max-w-[65%]">
         {/* Eyebrow - minimal and subtle */}
         <div 
-          className={`mb-8 transition-all duration-700 ${
+          className={`mb-6 lg:mb-7 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="inline-flex items-center gap-2 text-xs lg:text-sm font-mono text-white/50">
+          <span className="inline-flex items-center gap-2 text-xs font-mono text-white/45">
             <span className="w-6 h-px bg-white/25" />
             {t('eyebrow')}
           </span>
         </div>
         
-        {/* Main headline - Ajustado para leitura fluida */}
-        <div className="mb-8 lg:mb-10">
+        {/* Main headline - Refined proportion */}
+        <div className="mb-6 lg:mb-8">
           <h1 
-            className={`text-left text-[clamp(2.5rem,7.5vw,6.5rem)] font-display leading-[0.92] tracking-tight text-white transition-all duration-1000 ${
+            className={`text-left text-[clamp(2rem,6.5vw,5rem)] font-display leading-[0.95] tracking-tight text-white transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
@@ -179,10 +179,10 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Subheadline - Tamanho reduzido para melhor harmonia */}
+        {/* Subheadline - Balanced proportion */}
         <div>
           <p 
-            className={`text-lg lg:text-xl text-white/65 leading-relaxed max-w-2xl transition-all duration-1000 delay-200 ${
+            className={`text-base lg:text-lg text-white/60 leading-relaxed max-w-2xl transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -200,9 +200,9 @@ export function HeroSection() {
       >
         <div className="max-w-[1400px] mx-auto flex items-start gap-12 lg:gap-20">
           {(t.raw('stats') as any[]).map((stat, i) => (
-            <div key={i} className="flex flex-col gap-1.5">
-              <span className="text-xl lg:text-2xl font-display text-white">{stat.value}</span>
-              <span className="text-xs text-white/40 leading-tight">
+            <div key={i} className="flex flex-col gap-1">
+              <span className="text-lg lg:text-xl font-display text-white">{stat.value}</span>
+              <span className="text-xs text-white/35 leading-tight">
                 {stat.label}
               </span>
             </div>
