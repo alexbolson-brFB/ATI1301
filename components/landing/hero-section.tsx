@@ -178,10 +178,10 @@ export function HeroSection() {
           </span>
         </div>
         
-        {/* Main headline - BIGGER, BOLDER */}
-        <div className="mb-10 lg:mb-12">
+        {/* Main headline - Ajustado para leitura fluida */}
+        <div className="mb-8 lg:mb-10">
           <h1 
-            className={`text-left text-[clamp(3rem,9vw,8.5rem)] font-display leading-[0.88] tracking-tighter text-white transition-all duration-1000 ${
+            className={`text-left text-[clamp(2.5rem,7.5vw,6.5rem)] font-display leading-[0.92] tracking-tight text-white transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
@@ -192,10 +192,10 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Subheadline - LARGER */}
+        {/* Subheadline - Tamanho reduzido para melhor harmonia */}
         <div>
           <p 
-            className={`text-xl lg:text-2xl text-white/70 leading-relaxed max-w-xl transition-all duration-1000 delay-200 ${
+            className={`text-lg lg:text-xl text-white/65 leading-relaxed max-w-2xl transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -211,10 +211,10 @@ export function HeroSection() {
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
+        <div className="max-w-[1400px] mx-auto flex items-start gap-8 lg:gap-16">
           {(t.raw('stats') as any[]).map((stat, i) => (
             <div key={i} className="flex flex-col gap-2">
-              <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
+              <span className="text-2xl lg:text-3xl font-display text-white">{stat.value}</span>
               <span className="text-xs text-white/50 leading-tight">
                 {stat.label}
               </span>

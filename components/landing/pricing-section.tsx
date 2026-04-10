@@ -33,7 +33,7 @@ export function PricingSection() {
               <span className="w-12 h-px bg-foreground/30" />
               {t('eyebrow')}
             </span>
-            <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
+            <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
               {t('title')}
@@ -85,13 +85,13 @@ export function PricingSection() {
                     <span className="font-mono text-xs text-muted-foreground">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-2xl lg:text-3xl font-display mt-2">{plan.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
+                    <h3 className="text-xl lg:text-2xl font-display mt-2">{plan.name}</h3>
+                    <p className="text-xs lg:text-sm text-muted-foreground mt-2">{plan.description}</p>
                   </div>
 
                   {/* Price */}
                   <div className="mb-8">
-                    <span className="text-4xl font-display">{plan.priceLabel}</span>
+                    <span className="text-3xl lg:text-4xl font-display">{plan.priceLabel}</span>
                     {plan.highlight && (
                       <p className="text-xs text-muted-foreground mt-2 font-mono">
                         Redirecione CUDs do seu bill GCP
@@ -104,7 +104,7 @@ export function PricingSection() {
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
                         <Check className="w-4 h-4 text-[#eca8d6] mt-0.5 shrink-0" />
-                        <span className="text-sm text-muted-foreground">{feature}</span>
+                        <span className="text-xs lg:text-sm text-muted-foreground">{feature}</span>
                       </li>
                     ))}
                   </ul>

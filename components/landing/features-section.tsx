@@ -162,12 +162,12 @@ export function FeaturesSection() {
         <div className="relative mb-24 lg:mb-32">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+              <span className="inline-flex items-center gap-3 text-xs lg:text-sm font-mono text-muted-foreground mb-6 lg:mb-8">
                 <span className="w-12 h-px bg-foreground/30" />
                 {t('eyebrow')}
               </span>
               <h2
-                className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
+                className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
@@ -177,7 +177,7 @@ export function FeaturesSection() {
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pb-4">
-              <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
+              <p className={`text-base lg:text-lg text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
                 {t('description')}
@@ -215,21 +215,21 @@ export function FeaturesSection() {
                 </div>
 
                 <div className="relative z-10">
-                  <div className="flex items-center gap-4 mb-6">
-                    <span className="font-mono text-sm text-[#eca8d6]">{feature.number}</span>
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="font-mono text-xs lg:text-sm text-[#eca8d6]">{feature.number}</span>
                     <div className="flex-1 h-px bg-foreground/10 group-hover:bg-[#eca8d6]/30 transition-colors duration-300" />
                   </div>
                   
-                  <h3 className="text-2xl lg:text-3xl font-display mb-4 group-hover:translate-x-1 transition-transform duration-500">
+                  <h3 className="text-xl lg:text-2xl font-display mb-3 group-hover:translate-x-1 transition-transform duration-500">
                     {feature.title}
                   </h3>
                   
-                  <p className="text-muted-foreground leading-relaxed mb-8 min-h-[80px]">
+                  <p className="text-sm lg:text-base text-muted-foreground leading-relaxed mb-6 min-h-[60px]">
                     {feature.description}
                   </p>
                   
-                  <div className="pt-6 border-t border-foreground/10 group-hover:border-[#eca8d6]/30 transition-colors duration-300">
-                    <span className="text-4xl lg:text-5xl font-display text-[#eca8d6]">{feature.stats.value}</span>
+                  <div className="pt-5 border-t border-foreground/10 group-hover:border-[#eca8d6]/30 transition-colors duration-300">
+                    <span className="text-3xl lg:text-4xl font-display text-[#eca8d6]">{feature.stats.value}</span>
                     <span className="block text-xs text-muted-foreground font-mono mt-2 uppercase tracking-wider">{feature.stats.label}</span>
                   </div>
                 </div>

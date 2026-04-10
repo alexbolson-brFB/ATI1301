@@ -302,7 +302,7 @@ export function MetricsSection() {
               </span>
             </div>
 
-            <h2 className={`text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
+            <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
               Operational
@@ -327,18 +327,18 @@ export function MetricsSection() {
         {/* Metrics grid */}
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Large metric */}
-          <div className={`lg:col-span-1 bg-foreground/[0.02] border border-foreground/10 p-10 lg:p-14 transition-all duration-700 ${
+          <div className={`lg:col-span-1 bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}>
-            <div className="text-4xl md:text-5xl lg:text-6xl font-display tracking-tight mb-4 whitespace-nowrap overflow-hidden">
+            <div className="text-3xl md:text-4xl lg:text-5xl font-display tracking-tight mb-4 whitespace-nowrap overflow-hidden">
               <AnimatedNumber end={metrics[0].value} suffix={metrics[0].suffix} prefix={metrics[0].prefix} />
             </div>
             <ProgressBar value={metrics[0].progress} isVisible={isVisible} />
             <div className="mb-6">
               <DotGraph color="white" height={36} freq1={0.28} freq2={0.09} freqT={0.5} speed={0.018} baseline={0.35} amplitude={0.55} />
             </div>
-            <div className="text-lg text-foreground mb-2">{metrics[0].label}</div>
-            <div className="text-sm text-muted-foreground font-mono">{metrics[0].sublabel}</div>
+            <div className="text-base lg:text-lg text-foreground mb-2">{metrics[0].label}</div>
+            <div className="text-xs lg:text-sm text-muted-foreground font-mono">{metrics[0].sublabel}</div>
           </div>
 
           {/* Metrics */}
@@ -351,8 +351,8 @@ export function MetricsSection() {
               style={{ transitionDelay: `${(index + 1) * 100}ms` }}
             >
               <div className="w-full">
-                <div className="text-sm text-muted-foreground font-mono mb-2">{metric.sublabel}</div>
-                <div className="text-base text-foreground mb-3">{metric.label}</div>
+                <div className="text-xs lg:text-sm text-muted-foreground font-mono mb-2">{metric.sublabel}</div>
+                <div className="text-sm lg:text-base text-foreground mb-3">{metric.label}</div>
                 <ProgressBar value={metric.progress} isVisible={isVisible} />
                 <DotGraph
                   color={index === 0 ? "green" : "white"}
@@ -365,7 +365,7 @@ export function MetricsSection() {
                   amplitude={index === 0 ? 0.45 : 0.6}
                 />
               </div>
-              <div className="text-3xl md:text-4xl lg:text-5xl font-display tracking-tight w-full">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-display tracking-tight w-full">
                 <AnimatedNumber end={metric.value} suffix={metric.suffix} prefix={metric.prefix} />
               </div>
             </div>

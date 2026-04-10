@@ -110,7 +110,7 @@ export function IntegrationsSection() {
           <span className="w-12 h-px bg-foreground/20" />
         </span>
 
-        <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
+        <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}>
           Conecte
@@ -118,7 +118,7 @@ export function IntegrationsSection() {
           <span className="text-muted-foreground">tudo.</span>
         </h2>
 
-        <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto transition-all duration-1000 delay-100 ${
+        <p className={`mt-8 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto transition-all duration-1000 delay-100 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
           Nossa plataforma se integra aos principais sistemas do mercado financeiro, de compliance e de segurança, garantindo visibilidade e controle em toda a sua stack.
@@ -171,7 +171,7 @@ export function IntegrationsSection() {
                 </span>
 
                 {/* Category tag */}
-                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-foreground/5 text-muted-foreground group-hover:bg-[#eca8d6]/10 group-hover:text-[#eca8d6] transition-all">
+                <span className="text-[8px] lg:text-[9px] font-mono px-1.5 py-0.5 rounded bg-foreground/5 text-muted-foreground group-hover:bg-[#eca8d6]/10 group-hover:text-[#eca8d6] transition-all">
                   {integration.category}
                 </span>
 
@@ -205,8 +205,8 @@ export function IntegrationsSection() {
               { value: "Webhooks", label: "Sync em tempo real" },
             ].map((stat) => (
               <div key={stat.label} className="flex items-baseline gap-3">
-                <span className="text-3xl font-display">{stat.value}</span>
-                <span className="text-sm text-muted-foreground">{stat.label}</span>
+                <span className="text-2xl lg:text-3xl font-display">{stat.value}</span>
+                <span className="text-xs lg:text-sm text-muted-foreground">{stat.label}</span>
               </div>
             ))}
           </div>

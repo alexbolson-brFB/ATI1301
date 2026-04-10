@@ -70,7 +70,7 @@ export function DevelopersSection() {
             <span className="w-8 h-px bg-foreground/30" />
             Venture Building
           </span>
-          <h2 className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95]">
             Construímos seu produto.
             <br />
             <span className="text-muted-foreground">Ou aceleramos o seu time.</span>
@@ -83,7 +83,7 @@ export function DevelopersSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">
+          <p className="text-base lg:text-lg text-muted-foreground mb-12 leading-relaxed max-w-md">
             Um ecossistema de Venture Building focado em SaaS, Fintechs e Soluções Web3. Mitigamos o risco tecnológico do investidor, entregando produtos com velocidade de Go-To-Market e arquitetura preparada para o Series A.
           </p>
           <div className="grid grid-cols-2 gap-6">
@@ -95,8 +95,8 @@ export function DevelopersSection() {
                 }`}
                 style={{ transitionDelay: `${index * 50 + 200}ms` }}
               >
-                <h3 className="font-medium mb-1">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
+                <h3 className="font-medium text-sm lg:text-base mb-1">{feature.title}</h3>
+                <p className="text-xs lg:text-sm text-muted-foreground">{feature.description}</p>
               </div>
             ))}
           </div>

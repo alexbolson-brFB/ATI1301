@@ -49,7 +49,7 @@ export function TestimonialsSection() {
             <span className="w-12 h-px bg-white/20" />
             {t('title')}
           </span>
-          <h2 className={`text-5xl lg:text-7xl font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
+          <h2 className={`text-4xl lg:text-6xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
             {t('subtitle')}
@@ -70,19 +70,19 @@ export function TestimonialsSection() {
               style={{ transitionDelay: `${idx * 100}ms` }}
             >
               {/* Quote (smaller) */}
-              <p className="text-lg lg:text-xl font-display leading-relaxed mb-6 text-white line-clamp-3">
+              <p className="text-base lg:text-lg font-display leading-relaxed mb-6 text-white line-clamp-3">
                 "{useCase.quote}"
               </p>
 
               {/* Metric highlight */}
               <div className="mb-6 pb-6 border-b border-white/10">
-                <span className="text-3xl lg:text-4xl font-display text-[#eca8d6]">{useCase.metric.value}</span>
+                <span className="text-2xl lg:text-3xl font-display text-[#eca8d6]">{useCase.metric.value}</span>
                 <p className="text-xs text-white/50 font-mono mt-2">{useCase.metric.label}</p>
               </div>
 
               {/* Author info */}
               <div>
-                <p className="text-sm font-medium text-white">{useCase.author}</p>
+                <p className="text-xs lg:text-sm font-medium text-white">{useCase.author}</p>
                 <p className="text-xs text-white/50">{useCase.role} — {useCase.company}</p>
               </div>
 

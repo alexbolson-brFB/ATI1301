@@ -120,7 +120,7 @@ export function HowItWorksSection() {
               </span>
             </div>
 
-            <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.85] transition-all duration-1000 delay-100 ${
+            <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.92] transition-all duration-1000 delay-100 ${
               isVisible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
             }`}>
               <span className="block">Interceptar.</span>
@@ -195,12 +195,12 @@ export function HowItWorksSection() {
               </div>
 
               {/* Title */}
-              <h3 className={`text-3xl lg:text-4xl font-display mb-2 transition-all duration-300 ${
+              <h3 className={`text-2xl lg:text-3xl font-display mb-2 transition-all duration-300 ${
                 activeStep === index ? "translate-x-1" : ""
               }`}>
                 {step.title}
               </h3>
-              <span className="text-xl text-white/40 font-display block mb-6">
+              <span className="text-lg lg:text-xl text-white/40 font-display block mb-6">
                 {step.subtitle}
               </span>
 

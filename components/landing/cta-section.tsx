@@ -52,13 +52,13 @@ export function CtaSection() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               {/* Left content */}
               <div className="flex-1">
-                <h2 className={`text-5xl md:text-6xl lg:text-[64px] font-display tracking-tight mb-8 leading-[0.95] transition-all duration-1000 ${
+                <h2 className={`text-4xl md:text-5xl lg:text-6xl font-display tracking-tight mb-8 leading-[0.95] transition-all duration-1000 ${
                   isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
                 }`}>
                   {t('title')}
                 </h2>
 
-                <p className={`text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl transition-all duration-1000 delay-200 ${
+                <p className={`text-base lg:text-lg text-muted-foreground mb-12 leading-relaxed max-w-xl transition-all duration-1000 delay-200 ${
                   isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
                 }`}>
                   {t('description')}
@@ -69,7 +69,7 @@ export function CtaSection() {
                 }`}>
                   <Button
                     size="lg"
-                    className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group shadow-lg hover:shadow-[0_8px_16px_rgba(0,0,0,0.3)] transition-all duration-300 hover:scale-105"
+                    className="bg-foreground hover:bg-foreground/90 text-background px-8 h-12 text-sm lg:text-base rounded-full group shadow-lg hover:shadow-[0_8px_16px_rgba(0,0,0,0.3)] transition-all duration-300 hover:scale-105"
                   >
                     {t('button')}
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />

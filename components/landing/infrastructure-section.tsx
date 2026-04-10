@@ -40,7 +40,7 @@ export function InfrastructureSection() {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-20">
-          <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 ${
+          <span className={`inline-flex items-center gap-4 text-xs lg:text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <span className="w-12 h-px bg-foreground/20" />
@@ -61,7 +61,7 @@ export function InfrastructureSection() {
 
             {/* Title + description */}
             <div className="flex flex-col justify-center">
-              <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
+              <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}>
                 Soberania
@@ -69,7 +69,7 @@ export function InfrastructureSection() {
                 <span className="text-muted-foreground">de dados.</span>
               </h2>
 
-              <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
+              <p className={`mt-8 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}>
                 REX Guard roda 100% dentro do seu projeto GCP. Enclaves AMD SEV-SNP no Cloud Run Gen2 garantem que nem a GCP acessa dados em processamento. Residência de dados, LGPD e BCB 538/2025 por design — não por promessa.
@@ -143,10 +143,10 @@ export function InfrastructureSection() {
             
             <div className="relative z-10">
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-8xl lg:text-[10rem] font-display leading-none">23</span>
-                <span className="text-2xl text-muted-foreground">enclaves TEE ativos</span>
+                <span className="text-7xl lg:text-8xl font-display leading-none">23</span>
+                <span className="text-lg lg:text-xl text-muted-foreground">enclaves TEE ativos</span>
               </div>
-              <p className="text-muted-foreground max-w-md">
+              <p className="text-sm lg:text-base text-muted-foreground max-w-md leading-relaxed">
                 Enclaves AMD SEV-SNP distribuídos globalmente via Cloud Run Gen2. REX Guard processa em RAM isolada — apaga com SIGKILL. Hardware-Enforced Data Lineage via VeritasChain.
               </p>
 
@@ -166,15 +166,15 @@ export function InfrastructureSection() {
             <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <span className="text-5xl lg:text-6xl font-display">99.99%</span>
-              <span className="block text-sm text-muted-foreground mt-2">SLA de Disponibilidade</span>
+              <span className="text-4xl lg:text-5xl font-display">99.99%</span>
+              <span className="block text-xs lg:text-sm text-muted-foreground mt-2">SLA de Disponibilidade</span>
             </div>
             
             <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <span className="text-5xl lg:text-6xl font-display">&lt;520ms</span>
-              <span className="block text-sm text-muted-foreground mt-2">Latência P95</span>
+              <span className="text-4xl lg:text-5xl font-display">&lt;520ms</span>
+              <span className="block text-xs lg:text-sm text-muted-foreground mt-2">Latência P95</span>
               <span className="block text-xs text-muted-foreground font-mono mt-1">Pipeline completo REX Guard</span>
             </div>
           </div>

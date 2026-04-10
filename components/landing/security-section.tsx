@@ -85,7 +85,7 @@ export function SecuritySection() {
           </span>
           
           {/* Title — full width */}
-          <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000 ${
+          <h2 className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] mb-12 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
             {t('title')}
@@ -97,7 +97,7 @@ export function SecuritySection() {
           <div className={`transition-all duration-1000 delay-100 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
+            <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl">
               {t('description')}
             </p>
           </div>
@@ -123,10 +123,10 @@ export function SecuritySection() {
             </div>
             
             <div className="relative z-10">
-              <span className="font-mono text-sm text-muted-foreground">Proteção ativa</span>
+              <span className="font-mono text-xs lg:text-sm text-muted-foreground">Proteção ativa</span>
               <div className="mt-8">
-                <span className="text-7xl lg:text-8xl font-display">0</span>
-                <span className="block text-muted-foreground mt-2">Incidentes de segurança este ano</span>
+                <span className="text-6xl lg:text-7xl font-display">0</span>
+                <span className="block text-sm lg:text-base text-muted-foreground mt-2">Incidentes de segurança este ano</span>
               </div>
             </div>
             
@@ -169,8 +169,8 @@ export function SecuritySection() {
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-display mb-2">{feature.title}</h3>
-                      <p className={`text-muted-foreground text-sm leading-relaxed transition-all duration-500 ${
+                      <h3 className="text-lg lg:text-xl font-display mb-2">{feature.title}</h3>
+                      <p className={`text-muted-foreground text-xs lg:text-sm leading-relaxed transition-all duration-500 ${
                         activeFeature === index ? "h-auto opacity-100 visible" : "h-0 opacity-0 invisible overflow-hidden"
                       }`}>
                         {feature.description}

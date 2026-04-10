@@ -37,10 +37,10 @@ export function FooterSection() {
             {/* Brand Column */}
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <span className="text-2xl font-display text-white">FoundLab</span>
+                <span className="text-xl lg:text-2xl font-display text-white">FoundLab</span>
               </a>
 
-              <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
+              <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-xs lg:text-sm">
                 {t('tagline')}
               </p>
 
@@ -50,7 +50,7 @@ export function FooterSection() {
                   <a
                     key={link.name}
                     href={link.href}
-                    className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
+                    className="text-xs lg:text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
                   >
                     {link.name}
                     <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
@@ -62,13 +62,13 @@ export function FooterSection() {
             {/* Link Columns */}
             {Object.entries(footerLinks).map(([title, links], idx) => (
               <div key={title} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100}ms` }}>
-                <h3 className="text-sm font-medium text-white mb-6">{title}</h3>
+                <h3 className="text-xs lg:text-sm font-medium text-white mb-6">{title}</h3>
                 <ul className="space-y-4">
                   {links.map((link, itemIdx) => (
                     <li key={link.name} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100 + itemIdx * 40}ms` }}>
                       <a
                         href={link.href}
-                        className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
+                        className="text-xs lg:text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
                       >
                         {link.name}
                         <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300" />
@@ -83,11 +83,11 @@ export function FooterSection() {
 
         {/* Bottom Bar */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/30">
+          <p className="text-xs lg:text-sm text-white/30">
             &copy; 2025 FoundLab. Todos os direitos reservados.
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-white/30">
+          <div className="flex items-center gap-4 text-xs lg:text-sm text-white/30">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
               Infraestrutura operacional
