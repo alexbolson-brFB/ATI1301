@@ -31,7 +31,7 @@
   },
   "features": {
     "eyebrow": "Arquitetura Zero-Trust",
-    "title": "REX Guard:",
+    "title": "REX Gemini Guard:",
     "titleAccent": "Compliance as Physics.",
     "description": "Pipeline de 5 estágios onde cada inferência de IA torna-se uma prova criptográfica imutável, sem persistência de dados em disco.",
     "items": [
