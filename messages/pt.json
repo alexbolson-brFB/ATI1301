@@ -13,7 +13,7 @@
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "O proxy de segurança GenAI para bancos Tier-1. Processa PII em enclaves TEE, prova conformidade com BCB 538/2025 e LGPD criptograficamente, apaga o dado original. Sem retenção. Sem exposição. Sem negociação regulatória.",
+    "subheadline": "Segurança auditável e conformidade comprovada. Processe dados sensíveis com garantias criptográficas, sem armazenamento persistente. Zero exposição, total auditabilidade.",
     "stats": [
       {
         "value": "0",
@@ -99,34 +99,6 @@
       {
         "title": "Immutable Ledger",
         "description": "BigQuery WORM (Quantum Notary): impossível reconstruir dados originais ou adulterar registros."
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Casos de Sucesso",
-    "titleAccent": " Resultados reais.",
-    "subtitle": "Instituições que",
-    "companyLabel": "Ecossistema de Confiança",
-    "items": [
-      {
-        "quote": "Reduzimos o tempo de resposta a incidentes de 21 horas para 16 minutos. O protocolo de zero-persistência nos deu a confiança para escalar IA generativa em produção.",
-        "author": "Chief Risk Officer",
-        "role": "Serviços Financeiros",
-        "company": "Instituição Financeira Global",
-        "metric": {
-          "value": "16min",
-          "label": "Resolução"
-        }
-      },
-      {
-        "quote": "O modelo de CUD drawdown transformou nossas finanças de infraestrutura. Implantamos soberania computacional sem adicionar orçamento, reutilizando compromissos em nuvem existentes.",
-        "author": "VP de Infraestrutura Cloud",
-        "role": "Operações Técnicas",
-        "company": "Provedor de Serviços Empresariais",
-        "metric": {
-          "value": "100%",
-          "label": "Otimização"
-        }
       }
     ]
   },

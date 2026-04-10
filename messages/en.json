@@ -13,7 +13,7 @@
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "The GenAI security proxy for Tier-1 financial institutions. Processes sensitive data in AMD SEV-SNP enclaves, proves BCB 538/2025 + LGPD compliance cryptographically, destroys the original. No retention. No exposure. No regulatory negotiation.",
+    "subheadline": "Auditable security and proven compliance. Process sensitive data with cryptographic guarantees, without persistent storage. Zero exposure, total auditability.",
     "stats": [
       {
         "value": "0",
@@ -99,34 +99,6 @@
       {
         "title": "Immutable Ledger",
         "description": "BigQuery WORM (Quantum Notary): physically impossible to reconstruct original data or tamper with records."
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Success Stories",
-    "titleAccent": " Real Results.",
-    "subtitle": "Institutions that",
-    "companyLabel": "Trust Ecosystem",
-    "items": [
-      {
-        "quote": "We reduced incident response time from 21 hours to 16 minutes. The zero-persistence protocol gave us the confidence to scale generative AI in production.",
-        "author": "Chief Risk Officer",
-        "role": "Financial Services",
-        "company": "Global Financial Institution",
-        "metric": {
-          "value": "16min",
-          "label": "Resolution"
-        }
-      },
-      {
-        "quote": "The CUD drawdown model transformed our infrastructure economics. We deployed computational sovereignty without adding budget, repurposing existing cloud commitments.",
-        "author": "VP of Cloud Infrastructure",
-        "role": "Technical Operations",
-        "company": "Enterprise Services Provider",
-        "metric": {
-          "value": "100%",
-          "label": "Optimization"
-        }
       }
     ]
   },
