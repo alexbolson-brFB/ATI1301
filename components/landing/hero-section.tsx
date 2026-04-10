@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useTranslations } from 'next-intl';
+import { AsciiScene } from "./ascii-scene";
 
 const words = ["Verify", "Prove", "Attest", "Audit"];
 
@@ -158,11 +159,14 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
+      {/* ASCII torus knot background */}
+      <AsciiScene />
+
       {/* Animated light overlay */}
       <AnimatedLightOverlay />
-      
-      {/* Dynamic gradient backdrop */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black via-black/80 to-black/60" />
+
+      {/* Dynamic gradient backdrop — fades ASCII into content */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black/70 via-black/50 to-black/30" />
       
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
         <div className="lg:max-w-[65%]">

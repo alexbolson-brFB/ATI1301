@@ -13,7 +13,7 @@
     "headline2_prove": "Prove",
     "headline2_attest": "Attest",
     "headline2_audit": "Audit",
-    "subheadline": "The GenAI security proxy for Tier-1 financial institutions. Processes sensitive data in AMD SEV-SNP enclaves, proves BCB 538/2025 + LGPD compliance cryptographically, destroys the original. No retention. No exposure. No regulatory negotiation.",
+    "subheadline": "Compliance infrastructure for banking AI. Isolated TEE, cryptographic proof, guaranteed erasure.",
     "stats": [
       {
         "value": "0",
@@ -103,30 +103,30 @@
     ]
   },
   "testimonials": {
-    "title": "Success Stories",
-    "titleAccent": " Real Results.",
-    "subtitle": "Institutions that",
-    "companyLabel": "Trust Ecosystem",
+    "eyebrow": "Use Cases",
+    "title": "Built for",
+    "titleAccent": "Regulated Environments.",
+    "description": "FoundLab transforms automation and AI into auditable, regulator-ready infrastructure for the most demanding sectors.",
+    "partnerBadge": "Google Cloud Select Technology Partner",
+    "founded": "Founded 2024 · Balneário Camboriú, SC, Brazil",
     "items": [
       {
-        "quote": "We reduced incident response time from 21 hours to 16 minutes. The zero-persistence protocol gave us the confidence to scale generative AI in production.",
-        "author": "Chief Risk Officer",
-        "role": "Financial Services",
-        "company": "Global Financial Institution",
-        "metric": {
-          "value": "16min",
-          "label": "Resolution"
-        }
+        "sector": "Banks & Fintechs",
+        "title": "Generative AI Compliance",
+        "description": "Process PII inside TEE enclaves, generate cryptographic compliance proof under CMN 5.274/2025 and BCB 538/2025, erase the original data. Scale GenAI without regulatory exposure.",
+        "compliance": ["CMN 5.274/2025", "BCB 538/2025", "LGPD Art. 18"]
       },
       {
-        "quote": "The CUD drawdown model transformed our infrastructure economics. We deployed computational sovereignty without adding budget, repurposing existing cloud commitments.",
-        "author": "VP of Cloud Infrastructure",
-        "role": "Technical Operations",
-        "company": "Enterprise Services Provider",
-        "metric": {
-          "value": "100%",
-          "label": "Optimization"
-        }
+        "sector": "Audit & Advisory",
+        "title": "Regulator-Ready Evidence",
+        "description": "Every automated operation produces a verifiable artifact: decision identifier, sealed rationale, and policy reference. No opaque logs. No narrative explanations.",
+        "compliance": ["SOC 2 Type II", "ISO 27001", "GDPR"]
+      },
+      {
+        "sector": "Due Diligence & Onboarding",
+        "title": "Zero-Retention Document Analysis",
+        "description": "KYC, onboarding, and due diligence workflows with full traceability and zero retention of sensitive data beyond the processing envelope.",
+        "compliance": ["Zero-Persistence", "LGPD Art. 18", "GDPR"]
       }
     ]
   },
@@ -138,7 +138,7 @@
       {
         "name": "GCP Marketplace",
         "priceLabel": "CUD Drawdown",
-        "description": "Every  spent on FoundLab retires  of your active Google Cloud commitment.",
+        "description": "Every dollar spent on FoundLab retires from your active Google Cloud commitment. Procurement via Google.",
         "features": [
           "Infra-as-Code deploy on your GCP",
           "Procurement Bypass (Vendor: Google)",
