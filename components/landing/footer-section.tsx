@@ -50,6 +50,7 @@ export function FooterSection() {
                   <a
                     key={link.name}
                     href={link.href}
+                    {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
                   >
                     {link.name}
@@ -68,6 +69,7 @@ export function FooterSection() {
                     <li key={link.name} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100 + itemIdx * 40}ms` }}>
                       <a
                         href={link.href}
+                        {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
                       >
                         {link.name}

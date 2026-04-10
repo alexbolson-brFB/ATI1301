@@ -198,50 +198,46 @@
       "Resources": [
         {
           "name": "Documentation",
-          "href": "#"
+          "href": "https://www.foundlab.com.br"
         },
         {
           "name": "Pricing",
           "href": "#pricing"
         },
         {
-          "name": "Status",
-          "href": "#"
+          "name": "Whitepaper",
+          "href": "https://www.foundlab.com.br/whitepaper.html"
         }
       ],
       "Company": [
         {
           "name": "About",
-          "href": "#"
+          "href": "https://www.foundlab.com.br"
         },
         {
           "name": "Contact",
-          "href": "mailto:contact@foundlab.io"
+          "href": "mailto:contato@foundlab.com.br"
         },
         {
-          "name": "Blog",
-          "href": "#"
+          "name": "GCP Marketplace",
+          "href": "https://cloud.google.com/find-a-partner/partner/foundlab"
         }
       ],
       "Legal": [
         {
           "name": "Privacy",
-          "href": "#"
+          "href": "https://www.foundlab.com.br"
         },
         {
           "name": "Terms",
-          "href": "#"
+          "href": "https://www.foundlab.com.br"
         }
       ]
     },
     "social": [
       {
-        "name": "Twitter",
-        "href": "#"
-      },
-      {
         "name": "GitHub",
-        "href": "#"
+        "href": "https://github.com/FoundLab-PoweredByGoogleCloud"
       },
       {
         "name": "LinkedIn",

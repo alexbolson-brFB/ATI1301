@@ -144,7 +144,7 @@ export function PricingSection() {
               CMN 5.274 + LGPD + GDPR
             </span>
           </div>
-          <a href="#" className="text-sm underline underline-offset-4 hover:text-foreground transition-colors">
+          <a href="https://www.foundlab.com.br/whitepaper.html" target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 hover:text-foreground transition-colors">
             Baixar Whitepaper Técnico
           </a>
         </div>

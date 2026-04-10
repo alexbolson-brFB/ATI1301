@@ -211,7 +211,7 @@ export function IntegrationsSection() {
             ))}
           </div>
 
-          <a href="#" className="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors">
+          <a href="https://cloud.google.com/find-a-partner/partner/foundlab" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors">
             Ver todas as integrações
             <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
