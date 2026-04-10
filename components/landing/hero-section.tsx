@@ -5,28 +5,15 @@ import { useTranslations } from 'next-intl';
 
 const words = ["Verify", "Prove", "Attest", "Audit"];
 
-// Animated light overlay effect
-function AnimatedLightOverlay() {
+// Subtle accent gradient
+function AccentGradient() {
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      {/* Animated scanlines */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/5 to-white/0 animate-scan pointer-events-none" />
-
-      {/* Animated neon glow left - pulsing */}
-      <div className="absolute -left-1/4 top-1/3 w-2/3 h-96 bg-gradient-to-r from-[#eca8d6]/40 via-[#eca8d6]/20 to-transparent blur-3xl animate-pulse" style={{ animationDuration: '3s' }} />
-
-      {/* Animated neon glow right - pulsing offset */}
-      <div className="absolute -right-1/4 bottom-1/4 w-2/3 h-96 bg-gradient-to-l from-[#eca8d6]/30 via-transparent to-transparent blur-3xl animate-pulse" style={{ animationDuration: '3s', animationDelay: '1.5s' }} />
-
-      {/* Edge light rays - diagonal */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#eca8d6]/20 via-transparent to-transparent opacity-0 animate-fadeInOut" />
-
-      {/* Center glow accent */}
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Subtle central glow - minimal accent */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] blur-3xl pointer-events-none" 
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] blur-3xl opacity-20" 
         style={{
-          background: 'radial-gradient(circle, rgba(236,168,214,0.3) 0%, rgba(236,168,214,0.1) 40%, transparent 100%)',
-          animation: 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+          background: 'radial-gradient(circle, rgba(236,168,214,0.2) 0%, transparent 70%)',
         }}
       />
     </div>
@@ -158,22 +145,22 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
-      {/* Animated light overlay */}
-      <AnimatedLightOverlay />
+      {/* Subtle accent gradient */}
+      <AccentGradient />
       
-      {/* Dynamic gradient backdrop */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-br from-black via-black/80 to-black/60" />
+      {/* Simple backdrop */}
+      <div className="absolute inset-0 z-0 bg-black" />
       
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        <div className="lg:max-w-[65%]">
-        {/* Eyebrow - removed heavy parallax */}
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
+        <div className="lg:max-w-[60%]">
+        {/* Eyebrow - minimal and subtle */}
         <div 
-          className={`mb-6 lg:mb-10 transition-all duration-700 ${
+          className={`mb-8 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
-            <span className="w-8 h-px bg-white/30" />
+          <span className="inline-flex items-center gap-2 text-xs lg:text-sm font-mono text-white/50">
+            <span className="w-6 h-px bg-white/25" />
             {t('eyebrow')}
           </span>
         </div>
@@ -205,17 +192,17 @@ export function HeroSection() {
         </div>
       </div>
       
-      {/* Stats — 3 metrics static */}
+      {/* Stats — 3 metrics minimal */}
       <div 
-        className={`absolute bottom-12 left-0 right-0 px-6 lg:px-12 transition-all duration-700 delay-500 ${
+        className={`absolute bottom-8 left-0 right-0 px-6 lg:px-12 transition-all duration-700 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto flex items-start gap-8 lg:gap-16">
+        <div className="max-w-[1400px] mx-auto flex items-start gap-12 lg:gap-20">
           {(t.raw('stats') as any[]).map((stat, i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <span className="text-2xl lg:text-3xl font-display text-white">{stat.value}</span>
-              <span className="text-xs text-white/50 leading-tight">
+            <div key={i} className="flex flex-col gap-1.5">
+              <span className="text-xl lg:text-2xl font-display text-white">{stat.value}</span>
+              <span className="text-xs text-white/40 leading-tight">
                 {stat.label}
               </span>
             </div>
