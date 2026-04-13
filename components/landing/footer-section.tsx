@@ -3,6 +3,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { SafeLink } from "@/components/safe-link";
+import { LINKS } from "@/lib/links-config";
+import type { LinkKey } from "@/lib/links-config";
 
 export function FooterSection() {
   const t = useTranslations("footer");
@@ -46,16 +49,27 @@ export function FooterSection() {
 
               {/* Social Links */}
               <div className="flex gap-6">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
-                  >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </a>
-                ))}
+                {socialLinks.map((link) => {
+                  // Map social names to LinkKeys
+                  const linkKeyMap: Record<string, LinkKey> = {
+                    'GitHub': 'GITHUB',
+                    'LinkedIn': 'LINKEDIN',
+                    'Twitter': 'TWITTER',
+                    'Discord': 'DISCORD',
+                  };
+                  const linkKey = linkKeyMap[link.name] as LinkKey | undefined;
+                  
+                  return (
+                    <SafeLink
+                      key={link.name}
+                      linkKey={linkKey || 'GITHUB'}
+                      className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
+                    >
+                      {link.name}
+                      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    </SafeLink>
+                  );
+                })}
               </div>
             </div>
 
@@ -64,17 +78,41 @@ export function FooterSection() {
               <div key={title} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100}ms` }}>
                 <h3 className="text-sm font-medium text-white mb-6">{title}</h3>
                 <ul className="space-y-4">
-                  {links.map((link, itemIdx) => (
-                    <li key={link.name} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100 + itemIdx * 40}ms` }}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
-                      >
-                        {link.name}
-                        <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300" />
-                      </a>
-                    </li>
-                  ))}
+                  {links.map((link, itemIdx) => {
+                    // Map common footer link names to LinkKeys
+                    const linkKeyMap: Record<string, LinkKey> = {
+                      'Documentação': 'DOCUMENTATION',
+                      'Blog': 'BLOG',
+                      'Suporte': 'SUPPORT',
+                      'Contato': 'CONTACT_FORM',
+                      'Privacidade': 'PRIVACY_POLICY',
+                      'Termos': 'TERMS_OF_SERVICE',
+                      'Segurança': 'SECURITY_POLICY',
+                    };
+                    const linkKey = linkKeyMap[link.name] as LinkKey | undefined;
+
+                    return (
+                      <li key={link.name} className={`opacity-0 ${isVisible ? "animate-fade-in-up" : ""}`} style={{ animationDelay: `${idx * 100 + itemIdx * 40}ms` }}>
+                        {linkKey ? (
+                          <SafeLink
+                            linkKey={linkKey}
+                            className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
+                          >
+                            {link.name}
+                            <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300" />
+                          </SafeLink>
+                        ) : (
+                          <a
+                            href={link.href || '#'}
+                            className="text-sm text-white/40 hover:text-white transition-all duration-300 relative group inline-block"
+                          >
+                            {link.name}
+                            <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300" />
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
