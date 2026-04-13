@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Check, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { SafeLinkButton } from "@/components/safe-link";
 
 export function PricingSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -110,7 +111,9 @@ export function PricingSection() {
                   </ul>
 
                   {/* CTA */}
-                  <button
+                  <SafeLinkButton
+                    linkKey="DEPLOYMENT_GCP"
+                    variant={plan.highlight ? "primary" : "outline"}
                     className={`w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group/btn ${
                       plan.highlight
                         ? "bg-foreground text-background hover:bg-foreground/90 hover:shadow-[0_12px_36px_rgba(0,0,0,0.3)]"
@@ -119,7 +122,7 @@ export function PricingSection() {
                   >
                     {plan.cta}
                     <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-                  </button>
+                  </SafeLinkButton>
                 </div>
               </div>
             ))}
@@ -144,9 +147,12 @@ export function PricingSection() {
               CMN 5.274 + LGPD + GDPR
             </span>
           </div>
-          <a href="#" className="text-sm underline underline-offset-4 hover:text-foreground transition-colors">
+          <SafeLinkButton
+            linkKey="WHITEPAPER_TECHNICAL"
+            className="text-sm underline underline-offset-4 hover:text-foreground transition-colors"
+          >
             Baixar Whitepaper Técnico
-          </a>
+          </SafeLinkButton>
         </div>
       </div>
 

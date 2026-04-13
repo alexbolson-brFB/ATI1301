@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SafeLink, SafeLinkButton } from "@/components/safe-link";
 
 const navLinksHrefs = [
   { key: "protocol", href: "#features" },
@@ -100,16 +101,21 @@ export function Navigation() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a href="#" className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}>
+            <SafeLink
+              linkKey="SIGN_IN"
+              className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}
+            >
               Sign in
-            </a>
+            </SafeLink>
             <LanguageSwitcher />
-            <Button
+            <SafeLinkButton
+              linkKey="DEPLOYMENT_GCP"
+              variant="primary"
               size="sm"
               className={`rounded-full transition-all duration-500 ${isScrolled ? "bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-xs" : "bg-white hover:bg-white/90 text-black px-6"}`}
             >
               Deploy via GCP
-            </Button>
+            </SafeLinkButton>
           </div>
 
           {/* Mobile Menu Button */}
@@ -165,20 +171,23 @@ export function Navigation() {
           }`}
           style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
           >
-            <Button 
-              variant="outline" 
+            <SafeLinkButton
+              linkKey="SIGN_IN"
+              variant="outline"
               className="flex-1 rounded-full h-14 text-base"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Sign in
-            </Button>
+            </SafeLinkButton>
             <LanguageSwitcher />
-            <Button 
+            <SafeLinkButton
+              linkKey="DEPLOYMENT_GCP"
+              variant="primary"
               className="flex-1 bg-foreground text-background rounded-full h-14 text-base"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Deploy via GCP
-            </Button>
+            </SafeLinkButton>
           </div>
         </div>
       </div>
