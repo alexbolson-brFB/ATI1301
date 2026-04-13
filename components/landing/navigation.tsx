@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { SafeLink, SafeLinkButton } from "@/components/safe-link";
+import { colors, spacing, typography, transitions, borderRadius } from "@/lib/design-tokens";
 
 const navLinksHrefs = [
   { key: "protocol", href: "#features" },
@@ -60,13 +61,28 @@ export function Navigation() {
           ? "top-4 left-4 right-4" 
           : "top-0 left-0 right-0"
       }`}
+      style={{
+        transition: `all ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
+      }}
     >
       <nav 
         className={`mx-auto transition-all duration-500 ${
           isScrolled || isMobileMenuOpen
-            ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
-            : "bg-transparent max-w-[1400px]"
+            ? "max-w-[1200px]"
+            : "max-w-[1400px]"
         }`}
+        style={{
+          backgroundColor: isScrolled || isMobileMenuOpen 
+            ? `${colors.primary[800]}cc` 
+            : "transparent",
+          backdropFilter: isScrolled || isMobileMenuOpen ? "blur(10px)" : "none",
+          border: isScrolled || isMobileMenuOpen 
+            ? `1px solid rgba(255, 255, 255, 0.1)` 
+            : "none",
+          borderRadius: isScrolled || isMobileMenuOpen ? borderRadius['2xl'] : "0px",
+          boxShadow: isScrolled || isMobileMenuOpen ? "0 8px 24px rgba(0, 0, 0, 0.15)" : "none",
+          transition: `all ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
+        }}
       >
         <div 
           className={`flex items-center justify-between transition-all duration-500 px-6 lg:px-8 ${
@@ -74,29 +90,78 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl text-foreground" : "text-2xl text-white"}`}>FoundLab</span>
-            <span className={`font-mono transition-all duration-500 ${isScrolled ? "text-[10px] mt-0.5 text-muted-foreground" : "text-xs mt-1 text-white/60"}`}>TM</span>
+          <a 
+            href="#" 
+            className="flex items-center gap-2 group hover:opacity-80"
+            style={{
+              transition: `all ${transitions.durations.fast} ${transitions.timingFunctions.springMedium}`,
+            }}
+          >
+            <span 
+              style={{
+                fontFamily: typography.fontFamily.sans,
+                fontWeight: typography.fontWeight.bold,
+                letterSpacing: typography.letterSpacing.wide,
+                fontSize: isScrolled ? typography.fontSize.xl : typography.fontSize['2xl'],
+                color: isScrolled ? colors.foreground : colors.neutral.white,
+                transition: `all ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
+              }}
+            >
+              FoundLab
+            </span>
+            <span 
+              style={{
+                fontFamily: typography.fontFamily.mono,
+                fontSize: isScrolled ? "10px" : "12px",
+                color: isScrolled ? "rgba(255, 255, 255, 0.5)" : "rgba(255, 255, 255, 0.6)",
+                marginTop: isScrolled ? "2px" : "4px",
+                transition: `all ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
+              }}
+            >
+              TM
+            </span>
           </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-12">
-            {navLinksHrefs.map((link) => (
-              <a
-                key={link.key}
-                href={link.href}
-                className={`text-sm transition-colors duration-300 relative group ${isScrolled ? "text-foreground/70 hover:text-foreground" : "text-white/70 hover:text-white"} ${
-                  activeSection === link.href.slice(1) ? (isScrolled ? "text-foreground" : "text-white font-medium") : ""
-                }`}
-              >
-                {t(link.key)}
-                <span className={`absolute -bottom-1 left-0 h-px transition-all duration-300 ${
-                  activeSection === link.href.slice(1) 
-                    ? `w-full ${isScrolled ? "bg-foreground" : "bg-white"}` 
-                    : `w-0 group-hover:w-full ${isScrolled ? "bg-foreground" : "bg-white"}`
-                }`} />
-              </a>
-            ))}
+            {navLinksHrefs.map((link) => {
+              const isLinkActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.key}
+                  href={link.href}
+                  className="group relative transition-colors duration-300"
+                  style={{
+                    fontSize: typography.fontSize.sm,
+                    color: isLinkActive 
+                      ? (isScrolled ? colors.foreground : colors.neutral.white)
+                      : (isScrolled ? "rgba(255, 255, 255, 0.7)" : "rgba(255, 255, 255, 0.7)"),
+                    fontWeight: isLinkActive ? typography.fontWeight.semibold : typography.fontWeight.normal,
+                    transition: `color ${transitions.durations.fast} ${transitions.timingFunctions.smooth}`,
+                  }}
+                >
+                  {t(link.key)}
+                  <span 
+                    className="absolute -bottom-1 left-0 h-px transition-all duration-300"
+                    style={{
+                      width: isLinkActive || false ? "100%" : "0px",
+                      backgroundColor: isScrolled ? colors.foreground : colors.neutral.white,
+                      transition: `width ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isLinkActive) {
+                        (e.currentTarget as HTMLElement).style.width = "100%";
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isLinkActive) {
+                        (e.currentTarget as HTMLElement).style.width = "0px";
+                      }
+                    }}
+                  />
+                </a>
+              );
+            })}
           </div>
 
           {/* Desktop CTA */}

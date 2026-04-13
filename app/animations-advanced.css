@@ -1,0 +1,507 @@
+/**
+ * Advanced Animations - Foundlab Design System
+ * Spring physics, micro-interactions e efeitos visuais sofisticados
+ * Respects prefers-reduced-motion
+ */
+
+/* ========================================================================== */
+/* SPRING PHYSICS ANIMATIONS */
+/* ========================================================================== */
+
+/* Spring Bounce - Overshoot effect */
+@keyframes springBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes springBounceX {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px) scaleX(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(2px) scaleX(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes springBounceY {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scaleY(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.animate-spring-bounce {
+  animation: springBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-spring-bounce-x {
+  animation: springBounceX 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-spring-bounce-y {
+  animation: springBounceY 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========================================================================== */
+/* MICRO INTERACTIONS - Hover, Focus, Active */
+/* ========================================================================== */
+
+/* Smooth lift on hover */
+.interactive-lift {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.interactive-lift:active {
+  transform: translateY(-2px);
+}
+
+/* Glow effect on hover */
+.interactive-glow {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-glow:hover {
+  box-shadow: 0 0 20px rgba(236, 168, 214, 0.5);
+}
+
+.interactive-glow.glow-cyan:hover {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+/* Scale animation on click */
+.interactive-press {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-press:active {
+  transform: scale(0.95);
+}
+
+/* Underline reveal animation */
+@keyframes underlineReveal {
+  from {
+    width: 0;
+    left: 0;
+  }
+  to {
+    width: 100%;
+    left: 0;
+  }
+}
+
+.underline-reveal {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.underline-reveal:hover::after {
+  width: 100%;
+}
+
+/* ========================================================================== */
+/* ENTRANCE ANIMATIONS */
+/* ========================================================================== */
+
+/* Fade + Blur entrance */
+@keyframes blurFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.animate-blur-fade-in {
+  animation: blurFadeIn 0.8s ease-out;
+}
+
+/* Slide + Fade entrance (left, right, up, down) */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scale + Fade entrance */
+@keyframes scaleInCenter {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleInCenter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========================================================================== */
+/* LOOP ANIMATIONS */
+/* ========================================================================== */
+
+/* Subtle breathing animation */
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(236, 168, 214, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(236, 168, 214, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+.animate-pulse-glow.glow-cyan {
+  animation: pulseGlowCyan 2s infinite;
+}
+
+@keyframes pulseGlowCyan {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 217, 255, 0);
+  }
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ========================================================================== */
+/* PARALLAX & SCROLL EFFECTS */
+/* ========================================================================== */
+
+/* Subtle parallax on scroll */
+@keyframes parallaxSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+.parallax-slow {
+  animation: parallaxSlow 20s ease-in-out infinite;
+}
+
+/* ========================================================================== */
+/* STAGGER ANIMATIONS */
+/* ========================================================================== */
+
+/* Stagger delay utility */
+.stagger-child {
+  animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.stagger-child:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-child:nth-child(2) {
+  animation-delay: 100ms;
+}
+.stagger-child:nth-child(3) {
+  animation-delay: 200ms;
+}
+.stagger-child:nth-child(4) {
+  animation-delay: 300ms;
+}
+.stagger-child:nth-child(5) {
+  animation-delay: 400ms;
+}
+
+/* ========================================================================== */
+/* FOCUS & ACCESSIBILITY */
+/* ========================================================================== */
+
+/* Focus ring animation */
+@keyframes focusRingAnimation {
+  0% {
+    box-shadow: 0 0 0 2px rgba(236, 168, 214, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(236, 168, 214, 0.5);
+  }
+}
+
+.focus-ring:focus {
+  outline: none;
+  animation: focusRingAnimation 0.2s ease-out;
+  box-shadow: 0 0 0 4px rgba(236, 168, 214, 0.5);
+}
+
+/* High contrast focus indicator */
+.focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ========================================================================== */
+/* DARK MODE & CONTRAST ADJUSTMENTS */
+/* ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  .interactive-glow:hover {
+    box-shadow: 0 0 24px rgba(236, 168, 214, 0.4);
+  }
+
+  .interactive-lift:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ========================================================================== */
+/* REDUCED MOTION PREFERENCES */
+/* ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep essential visual states */
+  .interactive-lift:hover {
+    transform: none;
+  }
+
+  .interactive-press:active {
+    transform: none;
+  }
+
+  .focus-ring:focus {
+    animation: none;
+  }
+
+  .underline-reveal::after {
+    transition: none;
+  }
+
+  .underline-reveal:hover::after {
+    width: 100%;
+    transition: none;
+  }
+
+  /* Static states only */
+  .animate-breathe,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-shimmer,
+  .parallax-slow {
+    animation: none !important;
+  }
+}
+
+/* ========================================================================== */
+/* CONTAINER QUERIES SUPPORT */
+/* ========================================================================== */
+
+@supports (container-type: inline-size) {
+  .container-aware {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 640px) {
+    .container-aware .scale-sm {
+      transform: scale(0.9);
+    }
+  }
+
+  @container (min-width: 1024px) {
+    .container-aware .scale-lg {
+      transform: scale(1);
+    }
+  }
+}
+
+/* ========================================================================== */
+/* UTILITY ANIMATION DELAYS */
+/* ========================================================================== */
+
+.delay-100 {
+  animation-delay: 100ms !important;
+}
+.delay-200 {
+  animation-delay: 200ms !important;
+}
+.delay-300 {
+  animation-delay: 300ms !important;
+}
+.delay-400 {
+  animation-delay: 400ms !important;
+}
+.delay-500 {
+  animation-delay: 500ms !important;
+}
+
+/* ========================================================================== */
+/* TRANSITION UTILITIES */
+/* ========================================================================== */
+
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.transition-smooth-fast {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.transition-smooth-slow {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
