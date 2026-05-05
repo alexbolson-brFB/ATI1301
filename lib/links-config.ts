@@ -24,6 +24,7 @@ export const LINKS = {
   LINKEDIN: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com/company/foundlab',
   TWITTER: process.env.NEXT_PUBLIC_TWITTER_URL || 'https://twitter.com/foundlab',
   DISCORD: process.env.NEXT_PUBLIC_DISCORD_URL || 'https://discord.gg/foundlab',
+  YOUTUBE_CHANNEL: process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://youtube.com/@foundlab',
   
   // Product & Legal
   BLOG: process.env.NEXT_PUBLIC_BLOG_URL || 'https://blog.foundlab.io',

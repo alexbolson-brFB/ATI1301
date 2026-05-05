@@ -103,7 +103,7 @@ export function Navigation() {
                 fontWeight: typography.fontWeight.bold,
                 letterSpacing: typography.letterSpacing.wide,
                 fontSize: isScrolled ? typography.fontSize.xl : typography.fontSize['2xl'],
-                color: isScrolled ? colors.foreground : colors.neutral.white,
+                color: isScrolled ? colors.primary[700] : colors.neutral.white,
                 transition: `all ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
               }}
             >
@@ -134,7 +134,7 @@ export function Navigation() {
                   style={{
                     fontSize: typography.fontSize.sm,
                     color: isLinkActive 
-                      ? (isScrolled ? colors.foreground : colors.neutral.white)
+                      ? (isScrolled ? colors.primary[700] : colors.neutral.white)
                       : (isScrolled ? "rgba(255, 255, 255, 0.7)" : "rgba(255, 255, 255, 0.7)"),
                     fontWeight: isLinkActive ? typography.fontWeight.semibold : typography.fontWeight.normal,
                     transition: `color ${transitions.durations.fast} ${transitions.timingFunctions.smooth}`,
@@ -145,7 +145,7 @@ export function Navigation() {
                     className="absolute -bottom-1 left-0 h-px transition-all duration-300"
                     style={{
                       width: isLinkActive || false ? "100%" : "0px",
-                      backgroundColor: isScrolled ? colors.foreground : colors.neutral.white,
+                      backgroundColor: isScrolled ? colors.primary[700] : colors.neutral.white,
                       transition: `width ${transitions.durations.normal} ${transitions.timingFunctions.springMedium}`,
                     }}
                     onMouseEnter={(e) => {

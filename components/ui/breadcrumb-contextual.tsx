@@ -3,12 +3,13 @@
 import { useState, useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import { SafeLink } from "@/components/safe-link";
+import { type LinkKey } from "@/lib/links-config";
 import { colors, spacing, typography, transitions, borderRadius } from "@/lib/design-tokens";
 
 export interface BreadcrumbItem {
   label: string;
   href?: string;
-  linkKey?: string; // For SafeLink integration
+  linkKey?: LinkKey;
 }
 
 interface BreadcrumbContextualProps {

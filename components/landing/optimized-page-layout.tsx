@@ -7,8 +7,8 @@ import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
 import { useAccessibility } from '@/hooks/use-accessibility';
 
 // Componentes críticos (carregam normalmente)
-import HeroSection from './hero-section';
-import FeaturesSection from './features-section';
+import { HeroSection } from './hero-section';
+import { FeaturesSection } from './features-section';
 
 // Componentes pesados (carregam dinamicamente)
 const ResourceGrid = dynamic(
@@ -28,7 +28,7 @@ const InteractiveTimeline = dynamic(
 );
 
 const PricingSection = dynamic(
-  () => import('./pricing-section'),
+  () => import('./pricing-section').then(m => m.PricingSection),
   {
     loading: () => <LoadingSkeleton type="card" count={3} />,
     ssr: true,

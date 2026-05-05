@@ -53,7 +53,7 @@ export function WebVitalsDisplay({
       className={`fixed bottom-4 right-4 z-50 ${className}`}
       style={{
         backgroundColor: colors.primary[900],
-        border: `1px solid ${colors.neutral.grey[700]}`,
+        border: `1px solid ${colors.neutral.gray[700]}`,
         borderRadius: '8px',
         padding: spacing[3],
         fontSize: '12px',

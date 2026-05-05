@@ -24,7 +24,7 @@ export interface TimelineItem {
 }
 
 interface InteractiveTimelineProps {
-  items: TimelineItem[];
+  items?: TimelineItem[];
   title?: string;
   subtitle?: string;
   orientation?: "horizontal" | "vertical";
@@ -55,7 +55,7 @@ const StatusConfig: Record<TimelineStatus, { color: string; icon: React.ReactNod
  * Supports horizontal and vertical orientations
  */
 export function InteractiveTimeline({
-  items,
+  items = [],
   title = "Roadmap",
   subtitle,
   orientation = "vertical",
@@ -193,7 +193,6 @@ export function InteractiveTimeline({
                         <span
                           style={{
                             fontSize: typography.fontSize.xs,
-                            color: "rgba(255, 255, 255, 0.5)",
                             backgroundColor: statusConfig.color,
                             color: colors.primary[800],
                             padding: `${spacing[1]} ${spacing[2]}`,

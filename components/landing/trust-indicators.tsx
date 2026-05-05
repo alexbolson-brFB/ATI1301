@@ -153,7 +153,6 @@ export function TrustIndicators({
             display: "grid",
             gridTemplateColumns: layout === "compact" ? "1fr" : "1fr 1fr",
             gap: spacing[6],
-            md: { gridTemplateColumns: "1fr" },
           }}
         >
           {/* Badges Section */}

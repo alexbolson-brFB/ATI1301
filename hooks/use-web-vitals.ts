@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
+import type { Metric } from 'web-vitals';
 
 export interface WebVital {
-  name: 'LCP' | 'FID' | 'CLS' | 'FCP' | 'TTFB';
+  name: 'LCP' | 'INP' | 'CLS' | 'FCP' | 'TTFB';
   value: number;
   id: string;
   rating: 'good' | 'needs-improvement' | 'poor';
@@ -9,7 +10,7 @@ export interface WebVital {
 
 const thresholds = {
   LCP: { good: 2500, poor: 4000 },
-  FID: { good: 100, poor: 300 },
+  INP: { good: 200, poor: 500 },
   CLS: { good: 0.1, poor: 0.25 },
   FCP: { good: 1800, poor: 3000 },
   TTFB: { good: 600, poor: 1800 },
@@ -31,63 +32,24 @@ export function useWebVitals(callback?: (vital: WebVital) => void) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Usar web-vitals se disponível
     try {
-      import('web-vitals').then(({ getCLS, getFCP, getFID, getLCP, getTTFB }) => {
-        getCLS((metric) => {
+      import('web-vitals').then(({ onCLS, onFCP, onINP, onLCP, onTTFB }) => {
+        const report = (name: WebVital['name']) => (metric: Metric) => {
           const vital: WebVital = {
-            name: 'CLS',
+            name,
             value: metric.value,
             id: metric.id,
-            rating: getRating('CLS', metric.value),
+            rating: getRating(name, metric.value),
           };
           callback?.(vital);
           console.log('[Web Vital]', vital);
-        });
+        };
 
-        getFCP((metric) => {
-          const vital: WebVital = {
-            name: 'FCP',
-            value: metric.value,
-            id: metric.id,
-            rating: getRating('FCP', metric.value),
-          };
-          callback?.(vital);
-          console.log('[Web Vital]', vital);
-        });
-
-        getFID((metric) => {
-          const vital: WebVital = {
-            name: 'FID',
-            value: metric.value,
-            id: metric.id,
-            rating: getRating('FID', metric.value),
-          };
-          callback?.(vital);
-          console.log('[Web Vital]', vital);
-        });
-
-        getLCP((metric) => {
-          const vital: WebVital = {
-            name: 'LCP',
-            value: metric.value,
-            id: metric.id,
-            rating: getRating('LCP', metric.value),
-          };
-          callback?.(vital);
-          console.log('[Web Vital]', vital);
-        });
-
-        getTTFB((metric) => {
-          const vital: WebVital = {
-            name: 'TTFB',
-            value: metric.value,
-            id: metric.id,
-            rating: getRating('TTFB', metric.value),
-          };
-          callback?.(vital);
-          console.log('[Web Vital]', vital);
-        });
+        onCLS(report('CLS'));
+        onFCP(report('FCP'));
+        onINP(report('INP'));
+        onLCP(report('LCP'));
+        onTTFB(report('TTFB'));
       });
     } catch (error) {
       console.warn('web-vitals não disponível');
