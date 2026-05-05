@@ -20,7 +20,7 @@ import {
 } from "@/lib/design-tokens";
 
 interface ResourceGridProps {
-  resources: Resource[];
+  resources?: Resource[];
   title?: string;
   subtitle?: string;
   showFilters?: boolean;
@@ -36,7 +36,7 @@ interface ResourceGridProps {
  * Bento-style layout with responsive columns
  */
 export function ResourceGrid({
-  resources,
+  resources = [],
   title = "Recursos",
   subtitle,
   showFilters = true,

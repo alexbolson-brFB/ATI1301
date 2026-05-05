@@ -87,7 +87,7 @@ export function AccessibilityStatus({
           maxHeight: '300px',
           overflowY: 'auto',
           fontSize: '12px',
-          borderTop: `1px solid ${colors.neutral.grey[700]}`,
+          borderTop: `1px solid ${colors.neutral.gray[700]}`,
           paddingTop: spacing[2],
         }}
       >
@@ -116,9 +116,9 @@ export function AccessibilityStatus({
         style={{
           marginTop: spacing[3],
           paddingTop: spacing[2],
-          borderTop: `1px solid ${colors.neutral.grey[700]}`,
+          borderTop: `1px solid ${colors.neutral.gray[700]}`,
           fontSize: '11px',
-          color: colors.neutral.grey[400],
+          color: colors.neutral.gray[400],
         }}
       >
         Consulte: GUIA_ACESSIBILIDADE_WCAG_AAA.md

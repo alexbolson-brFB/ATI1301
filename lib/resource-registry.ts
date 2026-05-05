@@ -68,7 +68,7 @@ export function validateResource(resource: Resource): boolean {
 export function getResourceUrl(resource: Resource): string | null {
   if (resource.linkKey) {
     const link = LINKS[resource.linkKey];
-    if (link && link.href) return link.href;
+    if (link) return link as string;
   }
   return resource.fallbackUrl || null;
 }
